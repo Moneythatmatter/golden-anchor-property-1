@@ -1,26 +1,204 @@
 @import "tailwindcss";
 
+/* Heritage maroon & cream — Fort Chandragupt–inspired */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream: #f8f1e5;
+  --surface: #fffdfa;
+  --olive: #6e1433;
+  --olive-dark: #500b22;
+  --gold: #8b2942;
+  --gold-dark: #4d061c;
+  --gold-light: #f5e6e8;
+  --ink: #4d061c;
+  --ink-muted: #6b5560;
+  --glow: rgb(80 11 34 / 0.32);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--cream);
+  --color-surface: var(--surface);
+  --color-olive: var(--olive);
+  --color-olive-dark: var(--olive-dark);
+  --color-gold: var(--gold);
+  --color-gold-dark: var(--gold-dark);
+  --color-gold-light: var(--gold-light);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --font-sans: var(--font-jakarta);
+  --font-serif: var(--font-playfair);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.font-serif {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-stat {
+  font-family: var(--font-stat), Georgia, serif;
+  font-weight: 500;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.glass-dark {
+  @apply border border-white/15 bg-olive-dark/75 text-cream backdrop-blur-md;
+}
+
+.hero-stats-bar {
+  @apply flex w-full max-w-xl items-stretch overflow-hidden rounded-full border border-gold/35 bg-olive-dark/55 shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_12px_36px_rgb(0_0_0/0.32)] backdrop-blur-xl;
+}
+
+.hero-stat-cell {
+  @apply relative flex min-w-0 flex-1 flex-col items-center justify-center px-2 py-3.5 sm:px-4 sm:py-4;
+}
+
+.hero-stat-cell:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 22%;
+  height: 56%;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(255 255 255 / 0.22),
+    transparent
+  );
+}
+
+.glass-light {
+  @apply border border-ink/8 bg-cream/95 text-ink backdrop-blur-md;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-olive-dark px-7 py-3.5 text-sm font-semibold tracking-wide text-cream uppercase shadow-lg transition hover:bg-olive hover:shadow-[0_8px_32px_var(--glow)];
+}
+
+.btn-glass {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream/50 bg-cream/10 px-7 py-3.5 text-sm font-medium text-cream backdrop-blur-md transition hover:bg-cream/20;
+}
+
+.btn-gold {
+  @apply inline-flex items-center justify-center rounded-full bg-olive-dark px-7 py-3.5 text-sm font-semibold tracking-wide text-cream uppercase shadow-[0_4px_24px_var(--glow)] transition hover:bg-olive;
+}
+
+.btn-outline-cream {
+  @apply inline-flex items-center justify-center rounded-full border border-cream/50 px-7 py-3.5 text-sm font-medium text-cream transition hover:bg-cream/15;
+}
+
+.btn-outline-olive {
+  @apply inline-flex items-center justify-center rounded-full border border-olive-dark/35 px-7 py-3.5 text-sm font-medium text-olive-dark transition hover:bg-olive-dark hover:text-cream;
+}
+
+.pill-badge {
+  @apply inline-block rounded-full border border-cream/35 bg-olive-dark/40 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-cream/95 uppercase backdrop-blur-sm;
+}
+
+.pattern-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(80 11 34 / 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.ornate-quote {
+  @apply rounded-2xl border border-gold/20 bg-surface shadow-[0_8px_40px_rgb(77_6_28/0.08)];
+}
+
+.section-dark {
+  @apply bg-olive-dark text-cream;
+}
+
+.section-maroon-band {
+  @apply bg-olive-dark py-14 text-cream sm:py-16;
+}
+
+.card-soft {
+  @apply rounded-3xl border border-ink/8 bg-surface shadow-[0_12px_48px_rgb(77_6_28/0.06)];
+}
+
+.heritage-card {
+  @apply flex h-full flex-col rounded-3xl border border-olive-dark/10 bg-surface p-6 shadow-[0_10px_40px_rgb(77_6_28/0.07)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-gold/35 hover:shadow-[0_18px_56px_rgb(77_6_28/0.12)] sm:p-7;
+}
+
+.heritage-card-icon {
+  @apply flex h-11 w-11 items-center justify-center rounded-2xl border border-gold/25 bg-cream text-olive-dark;
+}
+
+[data-text-reveal] {
+  overflow: hidden;
+}
+
+[data-text-line],
+[data-hero-line] {
+  display: block;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+[data-scroll-item] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav-link {
+  @apply relative inline-block py-1 text-[0.7rem] font-semibold tracking-[0.22em] uppercase transition-[color,transform] duration-300 ease-out;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--olive-dark);
+}
+
+.nav-link:hover {
+  transform: translateY(-1px);
+  color: var(--olive-dark);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-link--dark {
+  @apply text-ink-muted;
+}
+
+.nav-link-mobile {
+  @apply relative overflow-hidden transition-[background-color,color,transform] duration-300;
+}
+
+.nav-link-mobile:hover {
+  transform: translateX(4px);
 }

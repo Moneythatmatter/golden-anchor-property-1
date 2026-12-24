@@ -1,29 +1,33 @@
 import {
+  Anchor,
   Bus,
-  Landmark,
+  MapPin,
   Plane,
-  Sun,
   TrainFront,
   Waves,
   type LucideIcon,
 } from "lucide-react";
-import type { distances } from "@/lib/content";
 
-const iconMap: Record<(typeof distances)[number]["place"], LucideIcon> = {
-  "Lord Jagannath Temple": Landmark,
+const iconMap: Record<string, LucideIcon> = {
+  "Paradip Port": Anchor,
+  "Dhamra Port": Anchor,
   "Sea Beach": Waves,
+  "Paradeep Beach": Waves,
+  "Paradeep Sea Beach": Waves,
+  "Paradeep Lighthouse": MapPin,
+  "Marine Aquarium": MapPin,
   "Railway Station": TrainFront,
+  "Paradeep Railway Station": TrainFront,
   "Bus Stand": Bus,
+  "Paradeep Port Trust Bus Stand": Bus,
+  "Dhamra Bus Stand": Bus,
   Airport: Plane,
-  "Konark Sun Temple": Sun,
+  "Bhubaneswar Airport": Plane,
+  "Biju Patnaik International Airport, Bhubaneswar": Plane,
 };
 
-export function LocationPlaceIcon({
-  place,
-}: {
-  place: (typeof distances)[number]["place"];
-}) {
-  const Icon = iconMap[place] ?? Landmark;
+export function LocationPlaceIcon({ place }: { place: string }) {
+  const Icon = iconMap[place] ?? MapPin;
 
   return (
     <span className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full border border-gold/30 bg-gold/10 text-gold-light">

@@ -15,10 +15,13 @@ export function initScrollAnimations() {
   if (typeof window === "undefined") return () => undefined;
   if (prefersReducedMotion()) return () => undefined;
 
+  const root = document.querySelector<HTMLElement>("[data-motion-main]");
+  if (!root) return () => undefined;
+
   registerScrollTrigger();
 
   const ctx = gsap.context(() => {
-    gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
+    gsap.utils.toArray<HTMLElement>("[data-parallax]", root).forEach((el) => {
       const speed = Number(el.dataset.parallax) || 0.2;
       gsap.to(el, {
         yPercent: speed * 100,
@@ -32,28 +35,57 @@ export function initScrollAnimations() {
       });
     });
 
-    gsap.utils.toArray<HTMLElement>("[data-scroll-section]").forEach((section) => {
-      const items = section.querySelectorAll<HTMLElement>("[data-scroll-item]");
+    gsap.utils.toArray<HTMLElement>("[data-scroll-section]", root).forEach((section) => {
+      const items = Array.from(
+        section.querySelectorAll<HTMLElement>("[data-scroll-item]"),
+      ).filter((el) => !el.closest("[data-scroll-stagger]"));
       const targets = items.length ? items : [section];
 
       gsap.fromTo(
         targets,
-        { y: 36, immediateRender: false },
+        { y: 36, autoAlpha: 0, immediateRender: false },
         {
           y: 0,
+          autoAlpha: 1,
           duration: 0.75,
           ease: "power3.out",
           stagger: 0.08,
+          clearProps: "opacity,visibility,transform",
           scrollTrigger: {
             trigger: section,
             start: "top 92%",
-            toggleActions: "play none none reverse",
+            toggleActions: "play none none none",
+            once: true,
           },
         },
       );
     });
 
-    gsap.utils.toArray<HTMLElement>("[data-text-reveal]").forEach((el) => {
+    gsap.utils.toArray<HTMLElement>("[data-scroll-stagger]", root).forEach((container) => {
+      const items = container.querySelectorAll<HTMLElement>("[data-scroll-item]");
+      if (!items.length) return;
+
+      gsap.fromTo(
+        items,
+        { y: 40, autoAlpha: 0, immediateRender: false },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.7,
+          ease: "power3.out",
+          stagger: 0.12,
+          clearProps: "opacity,visibility,transform",
+          scrollTrigger: {
+            trigger: container,
+            start: "top 90%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+        },
+      );
+    });
+
+    gsap.utils.toArray<HTMLElement>("[data-text-reveal]", root).forEach((el) => {
       const lines = gsap.utils.toArray<HTMLElement>("[data-text-line]", el);
       if (!lines.length) return;
 
@@ -73,7 +105,7 @@ export function initScrollAnimations() {
         },
       });
     });
-  });
+  }, root);
 
   const refresh = () => ScrollTrigger.refresh();
   refresh();

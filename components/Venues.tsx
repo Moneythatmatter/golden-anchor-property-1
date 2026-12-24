@@ -1,8 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePropertyContent } from "@/contexts/PropertyContext";
 import { GoldDivider } from "./ui/GoldDivider";
 
 export function Venues() {
+  const { slug, venues } = usePropertyContent();
+
   return (
     <section
       id="venues"
@@ -13,17 +18,17 @@ export function Venues() {
 
       <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
         <p data-scroll-item className="mb-4 text-xs tracking-[0.35em] text-gold-dark uppercase">
-          Grand Celebration Hall
+          {venues.eyebrow}
         </p>
         <h2
           data-text-reveal
           className="overflow-hidden font-serif text-3xl text-ink sm:text-4xl md:text-5xl"
         >
           <span data-text-line className="block">
-            Every Celebration Deserves a
+            {venues.title}
           </span>
           <span data-text-line className="block text-gold-dark">
-            Grand Stage
+            {venues.titleAccent}
           </span>
         </h2>
         <GoldDivider className="my-8" />
@@ -31,17 +36,22 @@ export function Venues() {
           data-scroll-item
           className="text-sm leading-relaxed text-ink-muted sm:text-base"
         >
-          Our 1,800 sq. ft. Grand Celebration Hall on the 1st floor accommodates up to
-          150 guests and is fully equipped for weddings, ring ceremonies, birthday
-          celebrations, corporate conferences and private parties. Multiple seating
-          layouts available.
+          {venues.body}
         </p>
+        {venues.meta ? (
+          <p
+            data-scroll-item
+            className="mt-4 text-xs font-semibold tracking-wide text-gold-dark uppercase"
+          >
+            {venues.meta}
+          </p>
+        ) : null}
         <Link
           data-scroll-item
-          href="/contact"
+          href={`/${slug}/contact`}
           className="btn-primary mt-10 inline-flex"
         >
-          Plan Your Event
+          {venues.ctaLabel}
           <span aria-hidden>→</span>
         </Link>
       </div>
@@ -50,15 +60,17 @@ export function Venues() {
         <div className="relative aspect-[16/10] overflow-hidden border border-gold/30 shadow-lg">
           <Image
             src="/images/venue-hall.jpg"
-            alt="Grand Celebration Hall with golden décor and banquet seating"
+            alt="Event and banquet space at Golden Anchor"
             fill
             className="object-cover"
             sizes="(max-width: 1024px) 100vw, 1024px"
           />
-          <div className="absolute top-4 left-4 flex items-center gap-2 bg-gold px-4 py-2 text-xs tracking-wide text-cream uppercase">
-            <PeopleIcon />
-            Up to 150 Guests
-          </div>
+          {venues.imageBadge ? (
+            <div className="absolute top-4 left-4 flex items-center gap-2 bg-gold px-4 py-2 text-xs tracking-wide text-cream uppercase">
+              <PeopleIcon />
+              {venues.imageBadge}
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

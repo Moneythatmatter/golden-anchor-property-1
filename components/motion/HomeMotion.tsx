@@ -89,7 +89,7 @@ export function HomeMotion() {
     <>
       {loading && <LoadingScreen onComplete={handleLoadComplete} />}
       <Header />
-      <main>
+      <main data-motion-main>
         <Hero ref={heroRef} motionReady={motionReady} />
         <About />
         <FeatureCards />

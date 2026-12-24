@@ -1,24 +1,13 @@
 import type { Metadata } from "next";
-import { ContactPage } from "@/components/ContactPage";
-import { FloatingContact } from "@/components/FloatingContact";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { ScrollToTop } from "@/components/ScrollToTop";
-import { site } from "@/lib/content";
+import { GroupHome } from "@/components/group/GroupHome";
+import { groupSite } from "@/lib/group-content";
 
 export const metadata: Metadata = {
-  title: `Contact | ${site.name}`,
-  description: `Contact ${site.name} in Puri for room bookings, events, and enquiries.`,
+  title: `Contact | ${groupSite.groupName}`,
+  description:
+    "Get in touch with Hotel Golden Anchor — reservations, events, and enquiries for Paradeep and Dhamara.",
 };
 
 export default function ContactRoute() {
-  return (
-    <>
-      <Header />
-      <ContactPage />
-      <Footer />
-      <FloatingContact />
-      <ScrollToTop />
-    </>
-  );
+  return <GroupHome page="contact" />;
 }

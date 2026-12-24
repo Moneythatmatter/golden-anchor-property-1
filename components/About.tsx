@@ -1,15 +1,12 @@
+"use client";
+
 import Image from "next/image";
-import { site } from "@/lib/content";
+import { usePropertyContent } from "@/contexts/PropertyContext";
 import { GoldDivider } from "./ui/GoldDivider";
 
-const highlights = [
-  "Elegant Rooms",
-  "Soulful Dining",
-  "Celebration Venues",
-  "Steps from the Temple",
-] as const;
-
 export function About() {
+  const { site, about } = usePropertyContent();
+
   return (
     <section
       id="about"
@@ -30,7 +27,7 @@ export function About() {
           className="overflow-hidden font-serif text-3xl text-ink sm:text-4xl md:text-[3.25rem]"
         >
           <span data-text-line className="block">
-            Welcome to
+            Welcome To
           </span>
           <span data-text-line className="block text-gold-dark">
             {site.name}
@@ -42,28 +39,33 @@ export function About() {
           data-scroll-item
           className="text-sm leading-relaxed text-ink-muted sm:text-base"
         >
-          {site.name} is Puri&apos;s premier luxury boutique hotel, nestled in
-          the spiritual soul of Odisha. Located on Chandan Hazuri Road, in front of
-          the revered Ramakrishna Ashram and just minutes from the iconic Jagannath
-          Temple, our hotel is where divine serenity and contemporary elegance
-          coexist seamlessly.
+          {about.intro}
         </p>
         <p
           data-scroll-item
           className="mt-6 text-sm leading-relaxed text-ink-muted sm:text-base"
         >
-          Whether you arrive as a devotee seeking blessings, a traveller drawn to the
-          golden sands of the Bay of Bengal, or a business guest in need of polished
-          facilities, {site.name} promises a stay that lingers in memory long
-          after you leave.
+          {about.second}
         </p>
 
-        <blockquote
-          data-scroll-item
-          className="ornate-quote mx-auto mt-8 max-w-xl px-6 py-6 font-serif text-lg italic text-ink sm:mt-10 sm:py-8 sm:text-xl"
-        >
-          &ldquo;At {site.name}, every stay is a story worth telling.&rdquo;
-        </blockquote>
+        {about.quote ? (
+          <blockquote
+            data-scroll-item
+            className="ornate-quote mx-auto mt-8 max-w-xl px-6 py-6 font-serif text-lg italic text-ink sm:mt-10 sm:py-8 sm:text-xl"
+          >
+            &ldquo;{about.quote.text}&rdquo;
+            <footer className="mt-4 text-sm font-sans font-normal not-italic text-ink-muted">
+              — {about.quote.author}
+            </footer>
+          </blockquote>
+        ) : (
+          <blockquote
+            data-scroll-item
+            className="ornate-quote mx-auto mt-8 max-w-xl px-6 py-6 font-serif text-lg italic text-ink sm:mt-10 sm:py-8 sm:text-xl"
+          >
+            &ldquo;A captain never abandons his ship.&rdquo;
+          </blockquote>
+        )}
       </div>
 
       <div
@@ -78,21 +80,24 @@ export function About() {
             data-scroll-item
             className="text-center text-xs font-semibold tracking-[0.32em] text-gold-light uppercase"
           >
-            Our Promise
+            {about.promise.eyebrow}
           </p>
           <h3
             data-text-reveal
             className="mt-4 overflow-hidden text-center font-serif text-2xl text-cream sm:text-3xl md:text-4xl"
           >
             <span data-text-line className="block">
-              Heritage warmth,
+              {about.promise.title}
             </span>
             <span data-text-line className="block text-gold-light">
-              modern comfort
+              {about.promise.titleAccent}
             </span>
           </h3>
 
-          <div data-scroll-item className="mx-auto mt-6 flex max-w-md items-center justify-center gap-3">
+          <div
+            data-scroll-item
+            className="mx-auto mt-6 flex max-w-md items-center justify-center gap-3"
+          >
             <span className="h-px flex-1 bg-cream/20" aria-hidden />
             <span className="text-gold-light" aria-hidden>
               ✦
@@ -104,17 +109,14 @@ export function About() {
             data-scroll-item
             className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-cream/88 sm:text-base sm:leading-8"
           >
-            {site.name} is where heritage warmth meets today&apos;s comfort —
-            elegant rooms, soulful dining, and spaces crafted for pilgrims, families,
-            and celebrations. A pleasant, comfortable stay awaits on Chandan Hazuri
-            Road, moments from the Jagannath Temple and the sea.
+            {about.promise.body}
           </p>
 
           <ul
             data-scroll-item
             className="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-2 sm:gap-3"
           >
-            {highlights.map((label) => (
+            {about.promise.highlights.map((label) => (
               <li
                 key={label}
                 className="rounded-full border border-cream/20 bg-cream/5 px-4 py-2 text-[0.65rem] font-medium tracking-wide text-cream/90 uppercase backdrop-blur-sm sm:text-xs"

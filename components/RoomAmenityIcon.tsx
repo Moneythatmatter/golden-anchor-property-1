@@ -1,28 +1,26 @@
 import {
+  Car,
   Coffee,
-  Refrigerator,
   Shirt,
   Tv,
   UtensilsCrossed,
   Wifi,
   type LucideIcon,
 } from "lucide-react";
-import type { roomAmenities } from "@/lib/content";
-
-const iconMap: Record<(typeof roomAmenities)[number], LucideIcon> = {
+const iconMap: Record<string, LucideIcon> = {
   "TV Channels": Tv,
   "Tea & Coffee Maker": Coffee,
-  "Mini Fridge": Refrigerator,
+  "Room Service": UtensilsCrossed,
   "WiFi Internet": Wifi,
   "Laundry Service": Shirt,
-  "Room Dining": UtensilsCrossed,
+  Parking: Car,
 };
 
 export function RoomAmenityIcon({
   label,
   className = "h-7 w-7",
 }: {
-  label: (typeof roomAmenities)[number];
+  label: string;
   className?: string;
 }) {
   const Icon = iconMap[label] ?? Wifi;

@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
-import { site } from "@/lib/content";
+import { usePropertyContent } from "@/contexts/PropertyContext";
 import { GoldDivider } from "./ui/GoldDivider";
 
 export function ContactPage() {
+  const { site } = usePropertyContent();
   const [sent, setSent] = useState(false);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -39,7 +40,7 @@ export function ContactPage() {
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-cream/80 sm:text-base">
           Reach out for reservations, events, dining, or any question about your stay at{" "}
-          {site.name} in Puri.
+          {site.name}.
         </p>
         <GoldDivider className="mx-auto mt-8 max-w-xs opacity-80" />
       </section>

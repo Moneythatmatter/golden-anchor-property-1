@@ -1,10 +1,21 @@
+"use client";
+
 import Link from "next/link";
-import { site } from "@/lib/content";
+import { useOptionalPropertyContent } from "@/contexts/PropertyContext";
+import { groupSite } from "@/lib/group-content";
 
-const phoneHref = `tel:${site.phone.replace(/\s/g, "")}`;
-const whatsappHref = `https://wa.me/${site.phone.replace(/\D/g, "")}`;
+type FloatingContactProps = {
+  contacts?: "group" | "property";
+};
 
-export function FloatingContact() {
+export function FloatingContact({ contacts = "property" }: FloatingContactProps) {
+  const property = useOptionalPropertyContent();
+  const phone =
+    contacts === "group" || !property ? groupSite.phone : property.site.phone;
+
+  const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
+  const whatsappHref = `https://wa.me/${phone.replace(/\D/g, "")}`;
+
   return (
     <div className="fixed bottom-6 left-4 z-40 flex flex-col gap-3 sm:left-6">
       <Link

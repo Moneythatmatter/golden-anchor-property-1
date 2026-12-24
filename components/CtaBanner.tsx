@@ -1,7 +1,11 @@
+"use client";
+
 import Link from "next/link";
-import { site } from "@/lib/content";
+import { usePropertyContent } from "@/contexts/PropertyContext";
 
 export function CtaBanner() {
+  const { slug, site, ctaBanner } = usePropertyContent();
+
   return (
     <section
       id="book"
@@ -13,28 +17,35 @@ export function CtaBanner() {
           data-text-reveal
           className="overflow-hidden font-serif text-3xl text-ink sm:text-4xl"
         >
-          <span data-text-line className="block">Your Perfect Puri Stay</span>
-          <span data-text-line className="block">Starts Here</span>
+          <span data-text-line className="block">
+            {ctaBanner.title}
+          </span>
+          {ctaBanner.titleAccent ? (
+            <span data-text-line className="block">
+              {ctaBanner.titleAccent}
+            </span>
+          ) : null}
         </h2>
         <p data-scroll-item className="mt-6 text-sm text-ink-muted">
-          Grand Deluxe from Rs. 5,000 per night · Grand Premium from Rs. 6,000 per
-          night
+          {ctaBanner.line1}
         </p>
-        <p data-scroll-item className="mt-2 text-sm text-ink-muted/90">
-          Complimentary breakfast included with every room.
-        </p>
+        {ctaBanner.line2 ? (
+          <p data-scroll-item className="mt-2 text-sm text-ink-muted/90">
+            {ctaBanner.line2}
+          </p>
+        ) : null}
         <div
           data-scroll-item
           className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
-          <Link href="/contact" className="btn-primary">
-            Book Directly and Save
+          <Link href={`/${slug}/contact`} className="btn-primary text-center text-xs sm:text-sm">
+            {ctaBanner.primaryCta}
           </Link>
           <a
             href={`tel:${site.phone.replace(/\s/g, "")}`}
-            className="btn-outline-olive"
+            className="btn-outline-olive text-center text-xs sm:text-sm"
           >
-            Call Us to Reserve
+            {ctaBanner.secondaryCta}
           </a>
         </div>
       </div>

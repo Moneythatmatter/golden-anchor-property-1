@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { testimonials } from "@/lib/content";
+import { usePropertyContent } from "@/contexts/PropertyContext";
 import { SectionHeading } from "./ui/SectionHeading";
 
 export function Testimonials() {
+  const { testimonials } = usePropertyContent();
   const [index, setIndex] = useState(0);
   const t = testimonials[index];
 
@@ -19,6 +20,7 @@ export function Testimonials() {
 
       <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6">
         <SectionHeading
+          motion
           eyebrow="Guest Experiences"
           title="What Our Guests"
           titleAccent="Are Saying"

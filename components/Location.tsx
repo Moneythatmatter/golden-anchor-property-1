@@ -1,11 +1,16 @@
+"use client";
+
 import Image from "next/image";
-import { distances, perks } from "@/lib/content";
+import { usePropertyContent } from "@/contexts/PropertyContext";
 import { LocationPlaceIcon } from "./LocationPlaceIcon";
 import { SectionHeading } from "./ui/SectionHeading";
 
 export function Location() {
+  const { location, distances, perks } = usePropertyContent();
+
   return (
     <section
+      id="location"
       data-scroll-section
       className="section-dark relative overflow-x-hidden overflow-y-visible py-20 sm:py-28"
     >
@@ -15,21 +20,27 @@ export function Location() {
       <div className="relative z-10">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <SectionHeading
-            eyebrow="Positioned for Peace"
-            title="Perfectly Placed, Between the"
-            titleAccent="Divine and the Sea"
+            motion
+            eyebrow={location.eyebrow}
+            title={location.title}
+            titleAccent={location.titleAccent}
             light
           />
           <p
             data-scroll-item
             className="mt-8 text-center text-sm leading-relaxed text-cream/75"
           >
-            On Chandan Hazuri Road near Sanskrit University — Jagannath Temple, the
-            beach, and Puri&apos;s finest experiences within easy reach.
+            {location.intro}
+          </p>
+          <p
+            data-scroll-item
+            className="mt-4 text-center text-xs font-semibold tracking-[0.2em] text-gold-light uppercase"
+          >
+            Nearby Places
           </p>
         </div>
 
-        <ul className="mx-auto mt-14 grid max-w-4xl grid-cols-1 gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
+        <ul className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
           {distances.map((d) => (
             <li
               key={d.place}
@@ -38,12 +49,20 @@ export function Location() {
             >
               <LocationPlaceIcon place={d.place} />
               <p className="font-serif text-lg text-cream">{d.place}</p>
-              <p className="font-stat mt-3 text-3xl text-gold-light">{d.distance}</p>
+              <p className="font-stat mt-3 text-2xl text-gold-light sm:text-3xl">
+                {d.distance}
+              </p>
             </li>
           ))}
         </ul>
 
-        <ul className="mx-auto mt-16 flex max-w-5xl flex-wrap justify-center gap-x-8 gap-y-3 px-4 text-xs text-cream/70">
+        <p
+          data-scroll-item
+          className="mx-auto mt-14 text-center text-xs font-semibold tracking-[0.2em] text-gold-light uppercase"
+        >
+          {location.perksTitle ?? "Guest Facilities"}
+        </p>
+        <ul className="mx-auto mt-6 flex max-w-5xl flex-wrap justify-center gap-x-8 gap-y-3 px-4 text-xs text-cream/70">
           {perks.map((p) => (
             <li key={p} className="flex items-center gap-2">
               <span className="text-gold">✦</span>

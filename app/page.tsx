@@ -1,5 +1,5 @@
-import { HomeMotion } from "@/components/motion/HomeMotion";
+import { GroupHome } from "@/components/group/GroupHome";
 
 export default function Home() {
-  return <HomeMotion />;
+  return <GroupHome />;
 }

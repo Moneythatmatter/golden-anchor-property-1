@@ -1,9 +1,17 @@
-import { features } from "@/lib/content";
+"use client";
+
+import { usePropertyContent } from "@/contexts/PropertyContext";
 
 export function FeatureCards() {
+  const { features } = usePropertyContent();
+  const cols =
+    features.length >= 5
+      ? "sm:grid-cols-2 lg:grid-cols-5"
+      : "sm:grid-cols-2 lg:grid-cols-4";
+
   return (
     <section data-scroll-section className="bg-cream pattern-grid py-10 sm:py-14">
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+      <div className={`mx-auto grid max-w-6xl gap-6 px-4 ${cols} sm:px-6`}>
         {features.map((item) => (
           <article
             key={item.title}
@@ -18,7 +26,13 @@ export function FeatureCards() {
               {item.description}
             </p>
             <p className="mt-8">
-              <span className="font-stat text-4xl text-gold-dark sm:text-[2.75rem]">
+              <span
+                className={`font-stat block text-gold-dark ${
+                  item.stat.length > 8
+                    ? "text-lg leading-snug sm:text-xl"
+                    : "text-4xl sm:text-[2.75rem]"
+                }`}
+              >
                 {item.stat}
               </span>
               <span className="mt-1 block text-[10px] tracking-[0.2em] text-ink-muted/80 uppercase">
@@ -32,7 +46,11 @@ export function FeatureCards() {
   );
 }
 
-function FeatureIcon({ type }: { type: (typeof features)[number]["icon"] }) {
+function FeatureIcon({
+  type,
+}: {
+  type: "bed" | "dining" | "venue" | "pool" | "bar";
+}) {
   const className = "mx-auto h-12 w-12";
   switch (type) {
     case "bed":
@@ -45,6 +63,12 @@ function FeatureIcon({ type }: { type: (typeof features)[number]["icon"] }) {
       return (
         <svg className={className} fill="none" viewBox="0 0 48 48" stroke="currentColor">
           <path strokeWidth={1} d="M16 8v20M16 28v12M12 8v12a4 4 0 004 4M20 8v12a4 4 0 01-4 4M32 8v40M38 8v16a6 6 0 01-6 6" />
+        </svg>
+      );
+    case "bar":
+      return (
+        <svg className={className} fill="none" viewBox="0 0 48 48" stroke="currentColor">
+          <path strokeWidth={1} d="M24 8v32M12 40h24M18 14h12" />
         </svg>
       );
     case "venue":

@@ -1,21 +1,22 @@
-import Link from "next/link";
-import { Logo } from "./Logo";
-import { site } from "@/lib/content";
+"use client";
 
-const explore = ["Accommodations", "Dining", "Events & Venues", "Offers & Packages"];
-const experience = ["Heritage Tours", "Spa & Wellness", "Cultural Programs", "Temple Darshan"];
-const information = ["About Golden Anchor", "Careers", "Press & Media", "Contact Us"];
+import Link from "next/link";
+import { usePropertyContent } from "@/contexts/PropertyContext";
+import { propertyList } from "@/lib/properties";
+import { Logo } from "./Logo";
 
 export function Footer() {
+  const { slug, site } = usePropertyContent();
+
   return (
-    <footer id="blog" className="bg-[#500b22] pb-8 pt-16 text-cream/85 sm:pb-10">
+    <footer className="bg-[#500b22] pb-8 pt-16 text-cream/85 sm:pb-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="pl-14 sm:pl-0 lg:col-span-5">
-            <Logo variant="footer" />
+          <div className="lg:col-span-5">
+            <Logo variant="footer" brand="property" />
             <p className="mt-6 max-w-md text-sm leading-relaxed text-cream/70">
-              A heritage sanctuary in Puri where timeless elegance meets warm Indian
-              hospitality — minutes from the temple and the sea.
+              Maritime heritage hospitality on Odisha&apos;s coast — rooms, dining,
+              and gathering spaces with a steady Golden Anchor welcome.
             </p>
             <div className="mt-6 space-y-2.5 text-sm">
               <a
@@ -39,14 +40,47 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="lg:col-span-2">
-            <FooterCol title="Explore" items={explore} />
-          </div>
-          <div className="lg:col-span-2">
-            <FooterCol title="Experience" items={experience} />
-          </div>
           <div className="lg:col-span-3">
-            <FooterCol title="Information" items={information} />
+            <p className="text-xs font-semibold tracking-[0.2em] text-cream uppercase">
+              Properties
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {propertyList.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/${p.slug}`}
+                    className={`transition hover:translate-x-0.5 hover:text-gold-light ${
+                      p.slug === slug ? "text-gold-light" : "text-cream/70"
+                    }`}
+                  >
+                    {p.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-4">
+            <p className="text-xs font-semibold tracking-[0.2em] text-cream uppercase">
+              Explore
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <Link href="/" className="text-cream/70 hover:text-gold-light">
+                  Group site
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="text-cream/70 hover:text-gold-light">
+                  About Golden Anchor
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${slug}/contact`} className="text-cream/70 hover:text-gold-light">
+                  Contact & Book
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
 
@@ -61,27 +95,5 @@ export function Footer() {
         </div>
       </div>
     </footer>
-  );
-}
-
-function FooterCol({ title, items }: { title: string; items: string[] }) {
-  return (
-    <div>
-      <p className="text-xs font-semibold tracking-[0.2em] text-cream uppercase">
-        {title}
-      </p>
-      <ul className="mt-4 space-y-2.5 text-sm">
-        {items.map((item) => (
-          <li key={item}>
-            <Link
-              href="/contact"
-              className="text-cream/70 transition hover:translate-x-0.5 hover:text-gold-light"
-            >
-              {item}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

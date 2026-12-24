@@ -1,7 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePropertyContent } from "@/contexts/PropertyContext";
 
 export function Dining() {
+  const { slug, dining } = usePropertyContent();
+  const imageSrc = dining.image ?? "/images/dining-bg.jpg";
+
   return (
     <section
       id="dining"
@@ -15,8 +21,8 @@ export function Dining() {
           className="absolute inset-0 -top-[10%] h-[120%] will-change-transform"
         >
           <Image
-            src="/images/dining-bg.jpg"
-            alt="Elegant heritage-inspired interior"
+            src={imageSrc}
+            alt="Restaurant at Golden Anchor"
             fill
             className="object-cover object-center"
             sizes="100vw"
@@ -33,27 +39,30 @@ export function Dining() {
             className="glass-light w-full max-w-lg rounded-3xl p-8 sm:p-10 lg:text-left"
           >
             <p className="text-center text-xs font-semibold tracking-[0.25em] text-gold-dark uppercase lg:text-left">
-              Sunshine Restaurant
+              {dining.eyebrow}
             </p>
             <h2
               data-text-reveal
               className="mt-4 overflow-hidden text-center font-serif text-3xl leading-snug text-ink sm:text-4xl lg:text-left"
             >
-              <span data-text-line className="block">Rooftop Dining with a</span>
-              <span data-text-line className="block">View and a Soul</span>
+              <span data-text-line className="block">
+                {dining.title}
+              </span>
+              <span data-text-line className="block">
+                {dining.titleAccent}
+              </span>
             </h2>
             <p className="mt-5 text-center text-sm leading-relaxed text-ink-muted lg:text-left">
-              Perched on the 5th floor, Sunshine Multi-Cuisine Restaurant serves
-              leisurely breakfasts, flavourful lunches and candlelit dinners daily
-              from 7:30 AM to 11:00 PM.
+              {dining.body}
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-4 text-xs font-medium text-ink-muted lg:justify-start">
-              <span>7:30 AM – 11:00 PM</span>
-              <span className="text-gold-dark">5th Floor Rooftop</span>
-            </div>
+            {dining.meta ? (
+              <p className="mt-4 text-center text-xs font-medium text-gold-dark lg:text-left">
+                {dining.meta}
+              </p>
+            ) : null}
             <div className="mt-8 flex justify-center lg:justify-start">
-              <Link href="/contact" className="btn-primary text-sm">
-                Explore Dining
+              <Link href={`/${slug}/contact`} className="btn-primary text-sm">
+                {dining.ctaLabel}
                 <span aria-hidden>→</span>
               </Link>
             </div>

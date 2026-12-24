@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Bodoni_Moda, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { site } from "@/lib/content";
+import { groupSite } from "@/lib/group-content";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -23,9 +25,13 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: `${site.name} | Best boutique hotel in Puri`,
+  title: `${groupSite.groupName} | Hospitality across Odisha's coast`,
   description:
-    "Luxury boutique hotel in Puri near Jagannath Temple and the Bay of Bengal. Elegant rooms, rooftop dining, and grand celebration hall.",
+    "Hotel Golden Anchor — Paradeep and Dhamara. Maritime heritage hospitality, rooms, dining, and events shaped by the sea.",
+  icons: {
+    icon: "/images/hotel-golden-anchor-logo.png",
+    apple: "/images/hotel-golden-anchor-logo.png",
+  },
 };
 
 export default function RootLayout({

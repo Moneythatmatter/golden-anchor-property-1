@@ -3,17 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { forwardRef } from "react";
-
-const HERO_IMAGE = {
-  src: "/images/hero-pool.jpg",
-  alt: "Twilight pool and heritage colonnade at Golden Anchor",
-} as const;
-
-const stats = [
-  { value: "36+", label: "Elegant Rooms" },
-  { value: "98%", label: "Happy Guests" },
-  { value: "9.4", label: "Guest Rating" },
-] as const;
+import { usePropertyContent } from "@/contexts/PropertyContext";
 
 type HeroProps = {
   motionReady?: boolean;
@@ -23,6 +13,10 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
   { motionReady = true },
   ref,
 ) {
+  const { slug, hero } = usePropertyContent();
+  const imageSrc = hero.image ?? "/images/hero-pool.jpg";
+  const imageAlt = hero.imageAlt ?? "Hotel Golden Anchor";
+
   return (
     <section
       ref={ref}
@@ -34,8 +28,8 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
         className="pointer-events-none absolute inset-0 overflow-hidden will-change-transform"
       >
         <Image
-          src={HERO_IMAGE.src}
-          alt={HERO_IMAGE.alt}
+          src={imageSrc}
+          alt={imageAlt}
           fill
           priority
           className="object-cover object-center"
@@ -59,25 +53,24 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
       >
         <div className="mx-auto w-full max-w-2xl text-center [perspective:800px]">
           <p data-hero-badge className="pill-badge">
-            Heritage Crafted for You
+            {hero.badge}
           </p>
           <h1 className="mt-6 overflow-hidden font-serif text-4xl leading-[1.12] text-cream sm:text-5xl lg:text-6xl">
             <span data-hero-line className="block">
-              Stays That Transform
+              {hero.title}
             </span>
             <span data-hero-line className="block text-gold-light">
-              Your Journey
+              {hero.titleAccent}
             </span>
           </h1>
           <p
             data-hero-sub
             className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-cream/85 sm:mt-6 sm:text-lg"
           >
-            Have a pleasant and comfortable stay — premium boutique hospitality
-            in Puri, steps from Jagannath Temple and the Bay of Bengal.
+            {hero.subtitle}
           </p>
           <div data-hero-stats className="hero-stats-bar mx-auto mt-7 sm:mt-8">
-            {stats.map((s) => (
+            {hero.stats.map((s) => (
               <div key={s.label} className="hero-stat-cell">
                 <p className="font-stat text-2xl leading-none text-gold-light sm:text-3xl">
                   {s.value}
@@ -94,15 +87,15 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
               href="#rooms"
               className="btn-gold w-full sm:w-auto"
             >
-              Explore Rooms
+              {hero.primaryCta}
               <span aria-hidden>→</span>
             </Link>
             <Link
               data-hero-cta
-              href="/contact"
+              href={`/${slug}/contact`}
               className="btn-outline-cream w-full border-cream bg-cream/10 backdrop-blur-sm sm:w-auto"
             >
-              Plan Your Visit
+              {hero.secondaryCta}
             </Link>
           </div>
         </div>

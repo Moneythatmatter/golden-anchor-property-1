@@ -1,46 +1,45 @@
-import { site } from "@/lib/content";
+import Image from "next/image";
+import { siteLogo } from "@/lib/brand";
 
 type LogoProps = {
   variant?: "header" | "footer";
+  /** @deprecated Logo is shared across group and property pages */
+  brand?: "group" | "property";
 };
+
+const logoAspect = siteLogo.width / siteLogo.height;
 
 export function Logo({ variant = "header" }: LogoProps) {
   const footer = variant === "footer";
 
+  if (footer) {
+    const height = 52;
+    return (
+      <span className="inline-flex items-center">
+        <Image
+          src={siteLogo.src}
+          alt={siteLogo.alt}
+          width={Math.round(height * logoAspect)}
+          height={height}
+          className="h-auto w-auto max-w-[min(100vw-10rem,300px)] object-contain object-left"
+          style={{ height, width: "auto" }}
+        />
+        <span className="sr-only">{siteLogo.alt}</span>
+      </span>
+    );
+  }
+
   return (
-    <div className="flex items-center gap-2.5">
-      <div
-        className={`flex h-10 w-10 items-center justify-center rounded-full border ${
-          footer
-            ? "border-cream/25 bg-cream/10"
-            : "border-olive-dark/20 bg-olive-dark"
-        }`}
-      >
-        <span
-          className={`font-serif text-lg leading-none ${
-            footer ? "text-gold-light" : "text-cream"
-          }`}
-        >
-          G
-        </span>
-      </div>
-      <div className="hidden leading-tight sm:block">
-        <span
-          className={`block font-serif text-sm font-semibold tracking-[0.06em] uppercase ${
-            footer ? "text-cream" : "text-olive-dark"
-          }`}
-        >
-          {site.name}
-        </span>
-        <span
-          className={`block text-[0.6rem] tracking-[0.18em] uppercase ${
-            footer ? "text-cream/55" : "text-ink-muted"
-          }`}
-        >
-          {site.tagline}
-        </span>
-      </div>
-      <span className="sr-only">{site.name}</span>
-    </div>
+    <span className="inline-flex h-full max-h-full items-center py-1">
+      <Image
+        src={siteLogo.src}
+        alt={siteLogo.alt}
+        width={siteLogo.width}
+        height={siteLogo.height}
+        className="h-full w-auto max-w-[min(72vw,300px)] object-contain object-left"
+        priority
+      />
+      <span className="sr-only">{siteLogo.alt}</span>
+    </span>
   );
 }

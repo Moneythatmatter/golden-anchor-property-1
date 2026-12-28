@@ -58,7 +58,7 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
             <Link href="/blog" className="btn-outline-olive text-sm">
               More stories
             </Link>
-            <Link href="/contact" className="btn-gold text-sm">
+            <Link href="/contact" className="btn-primary text-sm">
               Plan your stay
             </Link>
           </div>

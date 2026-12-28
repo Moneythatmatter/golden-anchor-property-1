@@ -13,7 +13,8 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
   { motionReady = true },
   ref,
 ) {
-  const { slug, hero } = usePropertyContent();
+  const { slug, hero, roomsPage } = usePropertyContent();
+  const exploreRoomsHref = roomsPage ? `/${slug}/rooms` : "#rooms";
   const imageSrc = hero.image ?? "/images/hero-pool.jpg";
   const imageAlt = hero.imageAlt ?? "Hotel Golden Anchor";
 
@@ -84,7 +85,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
           <div className="relative z-20 mt-7 flex w-full flex-col items-stretch justify-center gap-3 sm:mt-8 sm:flex-row sm:items-center sm:justify-center sm:gap-4">
             <Link
               data-hero-cta
-              href="#rooms"
+              href={exploreRoomsHref}
               className="btn-gold w-full sm:w-auto"
             >
               {hero.primaryCta}

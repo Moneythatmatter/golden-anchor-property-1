@@ -5,8 +5,9 @@ import Link from "next/link";
 import { usePropertyContent } from "@/contexts/PropertyContext";
 
 export function Dining() {
-  const { slug, dining } = usePropertyContent();
+  const { slug, dining, diningPage } = usePropertyContent();
   const imageSrc = dining.image ?? "/images/dining-bg.jpg";
+  const diningHref = diningPage ? `/${slug}/dining` : `/${slug}/contact`;
 
   return (
     <section
@@ -61,7 +62,7 @@ export function Dining() {
               </p>
             ) : null}
             <div className="mt-8 flex justify-center lg:justify-start">
-              <Link href={`/${slug}/contact`} className="btn-primary text-sm">
+              <Link href={diningHref} className="btn-primary text-sm">
                 {dining.ctaLabel}
                 <span aria-hidden>→</span>
               </Link>

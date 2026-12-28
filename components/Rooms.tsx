@@ -9,7 +9,8 @@ import { RoomAmenityIcon } from "./RoomAmenityIcon";
 import { SectionHeading } from "./ui/SectionHeading";
 
 export function Rooms() {
-  const { slug, rooms, roomAmenities } = usePropertyContent();
+  const { slug, rooms, roomsPage, roomAmenities } = usePropertyContent();
+  const roomsListingHref = roomsPage ? `/${slug}/rooms` : `/${slug}/contact`;
   const [active, setActive] = useState(0);
 
   return (
@@ -35,14 +36,19 @@ export function Rooms() {
         <div className="mx-auto max-w-6xl space-y-10 px-4 sm:px-6">
           {rooms.layout === "stacked" ? (
             rooms.list.map((room) => (
-              <RoomCard key={room.id} room={room} slug={slug} ctaLabel={rooms.ctaLabel} />
+              <RoomCard
+                key={room.id}
+                room={room}
+                ctaHref={roomsListingHref}
+                ctaLabel={rooms.ctaLabel}
+              />
             ))
           ) : (
             <RoomTabs
               rooms={rooms.list}
               active={active}
               setActive={setActive}
-              slug={slug}
+              ctaHref={roomsListingHref}
               ctaLabel={rooms.ctaLabel}
             />
           )}
@@ -69,11 +75,11 @@ export function Rooms() {
 
 function RoomCard({
   room,
-  slug,
+  ctaHref,
   ctaLabel,
 }: {
   room: PropertyRoom;
-  slug: string;
+  ctaHref: string;
   ctaLabel: string;
 }) {
   return (
@@ -108,7 +114,7 @@ function RoomCard({
           ))}
         </div>
         <Link
-          href={`/${slug}/contact`}
+          href={ctaHref}
           className="btn-primary mt-10 inline-flex self-start text-sm sm:mt-12"
         >
           {ctaLabel}
@@ -123,13 +129,13 @@ function RoomTabs({
   rooms,
   active,
   setActive,
-  slug,
+  ctaHref,
   ctaLabel,
 }: {
   rooms: readonly PropertyRoom[];
   active: number;
   setActive: (i: number) => void;
-  slug: string;
+  ctaHref: string;
   ctaLabel: string;
 }) {
   const room = rooms[active];
@@ -189,7 +195,7 @@ function RoomTabs({
         </div>
 
         <Link
-          href={`/${slug}/contact`}
+          href={ctaHref}
           className="btn-primary mt-10 inline-flex self-start text-sm sm:mt-12"
         >
           {ctaLabel}

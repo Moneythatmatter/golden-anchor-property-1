@@ -1,21 +1,14 @@
 import type { Metadata } from "next";
 import { ContactPage } from "@/components/ContactPage";
-import { FloatingContact } from "@/components/FloatingContact";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { ScrollToTop } from "@/components/ScrollToTop";
+import { PropertySubpageShell } from "@/components/PropertySubpageShell";
 import { propertyContactMetadata } from "@/lib/properties/metadata";
 
 export const metadata: Metadata = propertyContactMetadata("paradeep");
 
 export default function ParadeepContactPage() {
   return (
-    <>
-      <Header />
+    <PropertySubpageShell>
       <ContactPage />
-      <Footer />
-      <FloatingContact />
-      <ScrollToTop />
-    </>
+    </PropertySubpageShell>
   );
 }

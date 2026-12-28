@@ -199,6 +199,104 @@ body {
   @apply transition-colors duration-200 hover:border-gold/30 hover:bg-cream;
 }
 
+.about-lead {
+  @apply mx-auto max-w-3xl text-base leading-relaxed text-ink sm:text-lg;
+}
+
+.about-section-body {
+  @apply space-y-6 text-center text-sm leading-[1.8] sm:text-base;
+}
+
+.about-milestones {
+  @apply mx-auto mb-10 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4;
+}
+
+.about-milestone {
+  @apply flex flex-col items-center rounded-2xl border border-ink/8 bg-cream/80 px-3 py-4 text-center;
+}
+
+.about-milestone__year {
+  font-family: var(--font-stat), Georgia, serif;
+  @apply text-2xl text-olive-dark;
+}
+
+.about-milestone__label {
+  @apply mt-1.5 text-[0.65rem] leading-snug text-ink-muted sm:text-xs;
+}
+
+.about-feature-image {
+  @apply relative mx-auto mb-10 aspect-[21/9] w-full max-w-4xl overflow-hidden rounded-3xl shadow-[0_16px_48px_rgb(77_6_28/0.1)] ring-1 ring-ink/8;
+}
+
+.about-pull-quote {
+  @apply border-y border-gold/25 py-6 font-serif text-xl italic text-olive-dark sm:text-2xl;
+}
+
+.about-leader-card {
+  @apply h-full rounded-3xl border border-ink/8 bg-surface px-6 py-8 text-center shadow-[0_8px_32px_rgb(77_6_28/0.06)] transition hover:border-gold/30;
+}
+
+.about-horizon-card {
+  @apply flex items-center justify-center gap-2 rounded-2xl border border-ink/8 bg-surface px-4 py-3.5 text-center text-sm text-ink-muted sm:text-base;
+}
+
+.property-about-table thead {
+  @apply bg-olive-dark text-cream;
+}
+
+.property-about-table thead th {
+  @apply px-5 py-4 text-[0.65rem] font-semibold tracking-[0.2em] sm:px-7;
+}
+
+.property-about-table tbody tr:nth-child(odd) {
+  @apply bg-cream/40;
+}
+
+.property-about-table tbody tr:nth-child(even) {
+  @apply bg-surface;
+}
+
+.property-about-table-row {
+  @apply transition-colors duration-200;
+}
+
+.property-about-table-row:hover {
+  @apply bg-gold-light/35;
+}
+
+.property-about-table tbody th {
+  @apply px-5 py-4 text-xs font-semibold tracking-[0.12em] text-olive-dark uppercase sm:px-7 sm:text-[0.7rem];
+}
+
+.property-about-table tbody td {
+  @apply px-5 py-4 text-sm leading-relaxed text-ink sm:px-7 sm:text-base;
+}
+
+.property-about-table--compact thead th {
+  @apply py-3;
+}
+
+.property-about-table--compact tbody th,
+.property-about-table--compact tbody td {
+  @apply py-3 sm:py-3;
+}
+
+.property-fact-icon {
+  @apply flex h-11 w-11 items-center justify-center rounded-2xl border border-gold/25 bg-cream/80;
+}
+
+.property-fact-icon--sm {
+  @apply h-9 w-9 rounded-xl;
+}
+
+.property-fact-card {
+  @apply transition-[box-shadow,transform] duration-200;
+}
+
+.property-fact-card:hover {
+  @apply -translate-y-px shadow-[0_12px_36px_rgb(77_6_28/0.1)];
+}
+
 .legacy-band-quote {
   font-family: var(--font-playfair), Georgia, serif;
   font-size: 1.35rem;

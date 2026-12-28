@@ -1,6 +1,7 @@
 "use client";
 
 import { Anchor, Fish, Lamp, MapPin, Waves, type LucideIcon } from "lucide-react";
+import Link from "next/link";
 import { usePropertyContent } from "@/contexts/PropertyContext";
 import { SectionHeading } from "./ui/SectionHeading";
 
@@ -10,10 +11,20 @@ const iconByTitle: Record<string, LucideIcon> = {
   "Marine Aquarium, Paradeep": Fish,
   "Paradeep Rock Beach": Waves,
   "Dhamra Port": Anchor,
+  "Maa Dhamarai Temple": MapPin,
+  "Baba Akhandalamani Temple, Aradi": MapPin,
+  Chandbali: Waves,
+  "Bhitarkanika National Park": Fish,
+  "Gahirmatha Marine Sanctuary": Fish,
+  "Raktatirtha Eram": MapPin,
 };
 
 export function Heritage() {
-  const { heritage } = usePropertyContent();
+  const { slug, heritage, discoverPage } = usePropertyContent();
+  const discoverHref = discoverPage ? `/${slug}/discover` : undefined;
+  const discoverCtaLabel = discoverPage
+    ? discoverPage.banner.eyebrow.replace(/^Discover\s+/i, "Explore ")
+    : "Explore the Region";
 
   return (
     <section id="heritage" data-scroll-section className="bg-cream pattern-grid py-20 sm:py-28">
@@ -68,6 +79,15 @@ export function Heritage() {
           );
         })}
       </div>
+
+      {discoverHref ? (
+        <div className="mx-auto mt-12 max-w-3xl px-4 text-center sm:px-6">
+          <Link href={discoverHref} className="btn-primary inline-flex text-sm">
+            {discoverCtaLabel}
+            <span aria-hidden>→</span>
+          </Link>
+        </div>
+      ) : null}
     </section>
   );
 }

@@ -6,7 +6,8 @@ import { usePropertyContent } from "@/contexts/PropertyContext";
 import { GoldDivider } from "./ui/GoldDivider";
 
 export function Venues() {
-  const { slug, venues } = usePropertyContent();
+  const { slug, venues, venuesPage } = usePropertyContent();
+  const venuesHref = venuesPage ? `/${slug}/venues` : `/${slug}/contact`;
 
   return (
     <section
@@ -48,7 +49,7 @@ export function Venues() {
         ) : null}
         <Link
           data-scroll-item
-          href={`/${slug}/contact`}
+          href={venuesHref}
           className="btn-primary mt-10 inline-flex"
         >
           {venues.ctaLabel}
@@ -59,8 +60,8 @@ export function Venues() {
       <div data-scroll-item className="relative mx-auto mt-14 max-w-5xl px-4 sm:px-6">
         <div className="relative aspect-[16/10] overflow-hidden border border-gold/30 shadow-lg">
           <Image
-            src="/images/venue-hall.jpg"
-            alt="Event and banquet space at Golden Anchor"
+            src={venues.image ?? "/images/venue-hall.jpg"}
+            alt={venues.imageAlt ?? "Event and banquet space at Golden Anchor"}
             fill
             className="object-cover"
             sizes="(max-width: 1024px) 100vw, 1024px"

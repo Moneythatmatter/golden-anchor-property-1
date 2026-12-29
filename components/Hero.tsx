@@ -23,11 +23,20 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
     <section
       ref={ref}
       data-parallax-root
-      className="relative isolate h-[100dvh] max-h-[100dvh] overflow-hidden bg-olive-dark"
+      {...(heroVideo ? { "data-hero-video": true } : {})}
+      className={`relative isolate overflow-hidden bg-olive-dark ${
+        heroVideo
+          ? "pt-16 max-sm:h-auto max-sm:max-h-none sm:h-[100dvh] sm:max-h-[100dvh] sm:pt-0"
+          : "h-[100dvh] max-h-[100dvh]"
+      }`}
     >
       <div
         data-hero-media
-        className="pointer-events-none absolute inset-0 overflow-hidden will-change-transform"
+        className={`pointer-events-none overflow-hidden will-change-transform ${
+          heroVideo
+            ? "absolute inset-0 max-sm:static max-sm:h-auto"
+            : "absolute inset-0"
+        }`}
       >
         {heroVideo ? (
           <video
@@ -36,7 +45,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
             loop
             playsInline
             preload="auto"
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="hero-video"
             aria-hidden
           >
             <source src={heroVideo} type="video/mp4" />
@@ -67,20 +76,23 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
       ) : null}
 
       <div
-        className={`relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col px-4 py-16 transition-opacity duration-300 sm:px-6 sm:py-20 lg:px-8 ${
-          heroVideo ? "justify-stretch" : "justify-center py-20 sm:py-24"
+        className={`relative z-10 mx-auto flex w-full max-w-7xl flex-col px-4 transition-opacity duration-300 sm:px-6 sm:py-20 lg:px-8 ${
+          heroVideo
+            ? "hero-video-content py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:h-full sm:justify-stretch sm:py-16"
+            : "h-full justify-center py-20 sm:py-24"
         } ${motionReady ? "opacity-100" : "opacity-0"}`}
       >
         {heroVideo ? (
-          <div className="mx-auto flex h-full min-h-0 w-full max-w-2xl flex-col text-center">
+          <div className="mx-auto flex w-full max-w-2xl flex-col text-center sm:h-full sm:min-h-0 sm:justify-stretch">
             <h1 className="sr-only">
               {hero.title} {hero.titleAccent}. {hero.subtitle}
             </h1>
-            <p data-hero-badge className="pill-badge mx-auto shrink-0">
+            <p data-hero-badge className="pill-badge mx-auto mb-3 shrink-0 sm:mb-0">
               {hero.badge}
             </p>
-            <div className="min-h-0 flex-1" aria-hidden />
-            <div className="relative z-20 w-full shrink-0 space-y-5 pb-2 sm:space-y-6">
+            <div className="hidden min-h-0 flex-1 sm:block" aria-hidden />
+            <div className="hero-actions relative z-20 mx-auto w-full max-w-md shrink-0 sm:max-w-none">
+              <div className="w-full shrink-0 space-y-3 sm:space-y-6">
               <div data-hero-stats className="hero-stats-bar mx-auto">
                 {hero.stats.map((s) => (
                   <div key={s.label} className="hero-stat-cell">
@@ -109,6 +121,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
               >
                 {hero.secondaryCta}
               </Link>
+              </div>
               </div>
             </div>
           </div>

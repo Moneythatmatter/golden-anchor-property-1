@@ -17,7 +17,7 @@ export function FloatingContact({ contacts = "property" }: FloatingContactProps)
   const whatsappHref = `https://wa.me/${phone.replace(/\D/g, "")}`;
 
   return (
-    <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] z-40 flex flex-col gap-3 sm:left-6">
+    <div className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 flex flex-col gap-3 sm:right-6">
       <Link
         href={phoneHref}
         className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2563eb] text-white shadow-lg transition hover:scale-105 hover:shadow-xl"

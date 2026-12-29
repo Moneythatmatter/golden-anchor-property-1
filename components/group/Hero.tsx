@@ -10,11 +10,12 @@ export function Hero() {
     <section
       id="group-hero"
       data-parallax-root
-      className="relative isolate h-[100dvh] max-h-[100dvh] overflow-hidden bg-olive-dark pt-16"
+      data-hero-video
+      className="relative isolate overflow-hidden bg-olive-dark pt-16 max-sm:h-auto max-sm:max-h-none sm:h-[100dvh] sm:max-h-[100dvh]"
     >
       <div
         data-hero-media
-        className="pointer-events-none absolute inset-0 overflow-hidden will-change-transform"
+        className="pointer-events-none absolute inset-0 overflow-hidden will-change-transform max-sm:static max-sm:h-auto"
       >
         <video
           autoPlay
@@ -22,23 +23,23 @@ export function Hero() {
           loop
           playsInline
           preload="auto"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="hero-video"
           aria-hidden
         >
           <source src={HERO_VIDEO} type="video/mp4" />
         </video>
       </div>
 
-      <div className="relative z-10 mx-auto flex h-[calc(100dvh-4rem)] w-full max-w-5xl flex-col px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="hero-video-content relative z-10 mx-auto flex w-full max-w-5xl flex-col px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:h-[calc(100dvh-4rem)] sm:justify-start sm:px-6 sm:py-16 sm:pb-16 lg:px-8">
         <h1 className="sr-only">
           Every destination has its own character. Every journey, its own story. A
           hospitality experience shaped by Odisha&apos;s maritime spirit.
         </h1>
-        <p data-hero-badge className="pill-badge mx-auto shrink-0">
+        <p data-hero-badge className="pill-badge mx-auto mb-3 shrink-0 sm:mb-0">
           Odisha&apos;s Maritime Spirit
         </p>
-        <div className="min-h-0 flex-1" aria-hidden />
-        <div className="w-full shrink-0 space-y-5 pb-2 sm:space-y-6">
+        <div className="hidden min-h-0 flex-1 sm:block" aria-hidden />
+        <div className="hero-actions mx-auto w-full max-w-md shrink-0 sm:max-w-none">
           <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-4">
             <Link
               data-hero-cta
@@ -58,7 +59,7 @@ export function Hero() {
           </div>
           <nav
             data-hero-stats
-            className="hero-quick-nav"
+            className="hero-quick-nav mt-3 sm:mt-6"
             aria-label="Explore offerings"
           >
             {heroQuickLinks.map((item) => (

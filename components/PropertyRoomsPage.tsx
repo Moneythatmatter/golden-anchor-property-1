@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { BOOKING_ENGINE_URL } from "@/lib/booking";
 import { usePropertyContent } from "@/contexts/PropertyContext";
 import type { PropertyRoomsPageRoom } from "@/lib/properties/types";
 import { PropertyPageCta } from "./PropertyPageCta";
@@ -197,7 +198,12 @@ function RoomDetail({
             </div>
           </div>
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-start">
-            <Link href={contactHref} className="btn-primary inline-flex w-full text-sm sm:w-auto">
+            <Link
+              href={BOOKING_ENGINE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary inline-flex w-full text-sm sm:w-auto"
+            >
               Book Now
               <span aria-hidden>→</span>
             </Link>

@@ -8,6 +8,7 @@ import {
   isNavHrefActive,
   mobileNavLinkClass,
 } from "@/lib/nav-active";
+import { BOOKING_ENGINE_URL } from "@/lib/booking";
 import { useLocationHash } from "@/lib/use-location-hash";
 import { Logo } from "./Logo";
 import { PropertiesMenu } from "./PropertiesMenu";
@@ -46,7 +47,9 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <Link
-            href={`/${slug}/contact`}
+            href={BOOKING_ENGINE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="site-header-cta hidden sm:inline-flex"
           >
             Book Now
@@ -100,7 +103,12 @@ function MobileNav({
             );
           })}
         </nav>
-        <Link href={`/${slug}/contact`} className="btn-primary mt-3 w-full text-center text-xs">
+        <Link
+          href={BOOKING_ENGINE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-primary mt-3 w-full text-center text-xs"
+        >
           Book Now
         </Link>
       </div>

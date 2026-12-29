@@ -27,7 +27,7 @@ export function PropertyDiningPage() {
   const bannerImage = diningPage.restaurants.list[0]?.image ?? "/images/dining-bg.jpg";
 
   return (
-    <main className="bg-surface">
+    <main className="min-w-0 bg-surface">
       <section className="relative isolate overflow-hidden bg-olive-dark pt-24 pb-16 sm:pt-28 sm:pb-20">
         <div className="pointer-events-none absolute inset-0">
           <Image

@@ -28,7 +28,7 @@ export function SectionHeading({
     <div className={`text-center ${className}`}>
       <p
         {...(motion ? { "data-scroll-item": true } : {})}
-        className={`mb-4 text-xs font-semibold tracking-[0.3em] uppercase ${
+        className={`mb-4 text-[0.65rem] font-semibold tracking-[0.22em] uppercase sm:text-xs sm:tracking-[0.3em] ${
           light ? "text-gold-light" : "text-gold-dark"
         }`}
       >

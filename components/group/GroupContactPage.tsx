@@ -116,7 +116,7 @@ export function GroupContactPage() {
             </ul>
           </aside>
 
-          <div className="card-soft lg:col-span-3 lg:p-10">
+          <div className="card-soft p-6 sm:p-8 lg:col-span-3 lg:p-10">
             <h2 className="font-serif text-2xl text-ink">Send a message</h2>
             <p className="mt-2 text-sm text-ink-muted">
               Share your enquiry — your email app will open with the details ready to

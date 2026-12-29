@@ -2,9 +2,6 @@ import Image from "next/image";
 import { diningHighlights } from "@/lib/group-content";
 import { SectionHeading } from "../ui/SectionHeading";
 
-const primaryHighlights = diningHighlights.slice(0, 3);
-const secondaryHighlights = diningHighlights.slice(3);
-
 const experienceTags: Record<(typeof diningHighlights)[number]["id"], string> = {
   dining: "Dining",
   celebrations: "Events",
@@ -31,35 +28,20 @@ export function DiningExperiences() {
           />
         </div>
 
-        <ul className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3" data-scroll-stagger>
-          {primaryHighlights.map((item) => (
+        <ul
+          className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3"
+          data-scroll-stagger
+        >
+          {diningHighlights.map((item) => (
             <ExperienceCard key={item.id} item={item} />
           ))}
         </ul>
-
-        {secondaryHighlights.length > 0 ? (
-          <ul className="mt-7 flex flex-wrap justify-center gap-7" data-scroll-stagger>
-            {secondaryHighlights.map((item) => (
-              <ExperienceCard
-                key={item.id}
-                item={item}
-                className="w-full sm:w-[calc((100%-1.75rem)/2)] lg:w-[calc((100%-3.5rem)/3)]"
-              />
-            ))}
-          </ul>
-        ) : null}
       </div>
     </section>
   );
 }
 
-function ExperienceCard({
-  item,
-  className = "",
-}: {
-  item: (typeof diningHighlights)[number];
-  className?: string;
-}) {
+function ExperienceCard({ item }: { item: (typeof diningHighlights)[number] }) {
   return (
     <li
       id={
@@ -69,7 +51,7 @@ function ExperienceCard({
             ? "experiences-meetings"
             : undefined
       }
-      className={`group list-none ${className}`}
+      className="group min-w-0 list-none"
       data-scroll-item
     >
       <article className="experience-card">

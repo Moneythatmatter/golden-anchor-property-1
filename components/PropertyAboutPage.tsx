@@ -25,26 +25,53 @@ export function PropertyAboutPage() {
   }
 
   const base = `/${slug}`;
+  const bannerImage = aboutPage.banner.image ?? "/images/hero-pool.jpg";
+  const bannerImageAlt = aboutPage.banner.imageAlt ?? "";
+  const photoBanner = Boolean(aboutPage.banner.image);
+
   return (
-    <main className="bg-surface">
-      <section className="relative isolate overflow-hidden bg-olive-dark pt-24 pb-16 sm:pt-28 sm:pb-20">
+    <main className="min-w-0 bg-surface">
+      <section
+        className={`relative isolate overflow-hidden bg-olive-dark pt-24 pb-16 sm:pt-28 sm:pb-20 ${
+          photoBanner ? "min-h-[min(52vh,520px)] sm:min-h-[min(58vh,560px)]" : ""
+        }`}
+      >
         <div className="pointer-events-none absolute inset-0">
           <Image
-            src="/images/hero-pool.jpg"
-            alt=""
+            src={bannerImage}
+            alt={bannerImageAlt}
             fill
-            className="object-cover opacity-35"
+            className={
+              photoBanner
+                ? "object-cover object-center brightness-[0.92] saturate-[1.05]"
+                : "object-cover opacity-35"
+            }
             sizes="100vw"
             priority
           />
         </div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-olive-dark/90 via-olive-dark/75 to-olive-dark/92" />
+        <div
+          className={
+            photoBanner
+              ? "pointer-events-none absolute inset-0 bg-gradient-to-b from-olive-dark/55 via-olive-dark/15 to-olive-dark/65"
+              : "pointer-events-none absolute inset-0 bg-gradient-to-b from-olive-dark/90 via-olive-dark/75 to-olive-dark/92"
+          }
+          aria-hidden
+        />
         <div className={`relative z-10 px-4 text-center sm:px-6 ${pageContainer}`}>
           <p className="pill-badge">{aboutPage.banner.eyebrow}</p>
-          <h1 className="mt-6 font-serif text-3xl leading-[1.12] text-cream sm:text-4xl md:text-5xl">
+          <h1
+            className={`mt-6 font-serif text-3xl leading-[1.12] text-cream sm:text-4xl md:text-5xl ${
+              photoBanner ? "text-shadow-hero" : ""
+            }`}
+          >
             {aboutPage.banner.title}
           </h1>
-          <p className="mx-auto mt-6 max-w-3xl text-sm leading-relaxed text-cream/85 sm:text-base">
+          <p
+            className={`mx-auto mt-6 max-w-3xl text-sm leading-relaxed sm:text-base ${
+              photoBanner ? "text-cream/95 text-shadow-hero" : "text-cream/85"
+            }`}
+          >
             {aboutPage.banner.subtitle}
           </p>
         </div>

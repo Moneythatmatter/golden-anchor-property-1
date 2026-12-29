@@ -3,7 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePropertyContent } from "@/contexts/PropertyContext";
-import type { PropertyDiscoverAttraction } from "@/lib/properties/types";
+import type {
+  PropertyDiscoverAttraction,
+  PropertyDiscoverExcursion,
+  PropertyDiscoverExperience,
+} from "@/lib/properties/types";
 import { PropertyPageCta } from "./PropertyPageCta";
 import { SectionHeading } from "./ui/SectionHeading";
 
@@ -26,7 +30,7 @@ export function PropertyDiscoverPage() {
   const contactHref = `/${slug}/contact`;
 
   return (
-    <main className="bg-surface">
+    <main className="min-w-0 bg-surface">
       <section className="relative isolate overflow-hidden bg-olive-dark pt-24 pb-16 sm:pt-28 sm:pb-20">
         <div className="pointer-events-none absolute inset-0">
           <Image
@@ -101,24 +105,7 @@ export function PropertyDiscoverPage() {
           />
           <ul className="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-2">
             {discoverPage.excursions.items.map((item) => (
-              <li
-                key={item.id}
-                className="about-leader-card text-left"
-              >
-                <h3 className="font-serif text-xl text-olive-dark">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-muted">{item.description}</p>
-                <p className="mt-4 text-xs font-semibold tracking-wide text-gold-dark uppercase">
-                  Highlights
-                </p>
-                <ul className="mt-2 space-y-1 text-sm text-ink-muted">
-                  {item.highlights.map((h) => (
-                    <li key={h} className="flex gap-2">
-                      <span aria-hidden className="text-gold">·</span>
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-              </li>
+              <ExcursionCard key={item.id} item={item} />
             ))}
           </ul>
           <p className="mx-auto mt-8 max-w-3xl text-sm leading-relaxed text-ink-muted">
@@ -135,13 +122,7 @@ export function PropertyDiscoverPage() {
           />
           <ul className="mx-auto mt-10 grid max-w-4xl gap-5 sm:grid-cols-2">
             {discoverPage.experiences.items.map((item) => (
-              <li
-                key={item.id}
-                className="rounded-3xl border border-ink/10 bg-surface p-6 text-center shadow-[0_12px_40px_rgb(77_6_28/0.06)] sm:p-8"
-              >
-                <h3 className="font-serif text-lg text-olive-dark">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-muted">{item.description}</p>
-              </li>
+              <ExperienceCard key={item.id} item={item} />
             ))}
           </ul>
         </div>
@@ -156,7 +137,7 @@ export function PropertyDiscoverPage() {
           <p className="about-section-body mx-auto mt-4 max-w-3xl text-sm text-ink-muted sm:text-base">
             {discoverPage.gallery.intro}
           </p>
-          <p className="mt-6 text-xs font-semibold tracking-wide text-gold-dark uppercase">
+          <p className="mt-6 px-2 text-xs font-semibold tracking-wide text-balance text-gold-dark uppercase">
             {discoverPage.gallery.categories.join(" · ")}
           </p>
           <ul className="mx-auto mt-8 grid max-w-5xl gap-4 sm:grid-cols-2 sm:gap-5">
@@ -185,6 +166,61 @@ export function PropertyDiscoverPage() {
         primaryHref={`/${slug}/rooms`}
       />
     </main>
+  );
+}
+
+function ExperienceCard({ item }: { item: PropertyDiscoverExperience }) {
+  return (
+    <li className="overflow-hidden rounded-3xl border border-ink/10 bg-surface text-center shadow-[0_12px_40px_rgb(77_6_28/0.06)]">
+      {item.image ? (
+        <div className="relative aspect-[16/10] w-full">
+          <Image
+            src={item.image}
+            alt={item.imageAlt ?? item.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 640px) 100vw, 50vw"
+          />
+        </div>
+      ) : null}
+      <div className="p-6 sm:p-8">
+        <h3 className="font-serif text-lg text-olive-dark">{item.title}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+      </div>
+    </li>
+  );
+}
+
+function ExcursionCard({ item }: { item: PropertyDiscoverExcursion }) {
+  return (
+    <li className="about-leader-card overflow-hidden p-0 text-left">
+      {item.image ? (
+        <div className="relative aspect-[16/10] w-full">
+          <Image
+            src={item.image}
+            alt={item.imageAlt ?? item.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 640px) 100vw, 50vw"
+          />
+        </div>
+      ) : null}
+      <div className="p-6 sm:p-8">
+        <h3 className="font-serif text-xl text-olive-dark">{item.title}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+        <p className="mt-4 text-xs font-semibold tracking-wide text-gold-dark uppercase">
+          Highlights
+        </p>
+        <ul className="mt-2 space-y-1 text-sm text-ink-muted">
+          {item.highlights.map((h) => (
+            <li key={h} className="flex gap-2">
+              <span aria-hidden className="text-gold">·</span>
+              {h}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
   );
 }
 

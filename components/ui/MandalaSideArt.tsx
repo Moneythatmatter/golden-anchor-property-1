@@ -11,7 +11,7 @@ export function MandalaSideArt({ side, className = "" }: MandalaSideArtProps) {
   return (
     <div
       aria-hidden
-      className={`pointer-events-none absolute inset-y-0 z-0 w-16 opacity-[0.22] sm:w-24 sm:opacity-[0.2] lg:w-28 lg:opacity-[0.18] ${
+      className={`pointer-events-none absolute inset-y-0 z-0 w-16 overflow-hidden opacity-[0.22] sm:w-24 sm:opacity-[0.2] lg:w-28 lg:opacity-[0.18] ${
         isLeft ? "left-0" : "right-0"
       } ${className}`}
     >

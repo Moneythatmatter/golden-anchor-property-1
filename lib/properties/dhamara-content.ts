@@ -10,6 +10,12 @@ export const dhamaraContent: PropertyContent = {
     phone: "+91 78944 69168",
     email: "dhamara@hotelgoldenanchor.com",
     address: "Mauja Narasingha Prasad, Dhamara, Bhadrak, Odisha",
+    logo: {
+      src: "/images/logos/dhamara-main-logo.png",
+      alt: "Hotel Golden Anchor, Dhamara",
+      width: 1875,
+      height: 839,
+    },
   },
   navLinks: [
     { href: `${base}/about`, label: "About" },
@@ -32,8 +38,7 @@ export const dhamaraContent: PropertyContent = {
     ],
     primaryCta: "Explore Rooms",
     secondaryCta: "Plan Your Stay",
-    image: "/images/hero-burgundy.jpg",
-    imageAlt: "Hotel Golden Anchor, Dhamara — coastal hospitality",
+    video: "/videos/dhamara.mp4",
   },
   features: [
     {
@@ -109,7 +114,7 @@ export const dhamaraContent: PropertyContent = {
           "Wi-Fi",
           "Modern Amenities",
         ],
-        image: "/images/room-luxury.jpg",
+        image: "/images/dhamara-room.jpg",
         imageAlt: "Deluxe room at Hotel Golden Anchor, Dhamara",
       },
     ],
@@ -122,6 +127,8 @@ export const dhamaraContent: PropertyContent = {
     body: "Enjoy a welcoming dining experience at The Orchid, the in-house restaurant at Hotel Golden Anchor, Dhamara. Whether you're joining us for a meal during your stay or visiting with family and colleagues, The Orchid offers a place to come together over good food.",
     meta: "Multi-Cuisine Dining | 7:30 AM – 11:00 PM",
     ctaLabel: "Explore Dining",
+    image: "/images/dhamara-banquet-hall.jpg",
+    imageAlt: "The Orchid restaurant and dining hall at Hotel Golden Anchor, Dhamara",
   },
   venues: {
     eyebrow: "Banquet & Event Spaces",
@@ -130,6 +137,8 @@ export const dhamaraContent: PropertyContent = {
     body: "Bring people together at Hotel Golden Anchor, Dhamara. With banquet facilities available at the property, guests can plan celebrations, social gatherings and corporate occasions in a welcoming setting.",
     meta: "Banquet Facilities | Orchid | Outdoor Lawn",
     ctaLabel: "Plan Your Event",
+    image: "/images/dhamara-banquet-hall.jpg",
+    imageAlt: "Banquet hall dining setup at Hotel Golden Anchor, Dhamara",
     imageBadge: "Events & Meetings",
   },
   location: {
@@ -233,6 +242,8 @@ export const dhamaraContent: PropertyContent = {
       title: "A Legacy Extended to Dhamara",
       subtitle:
         "Established in 2014, Hotel Golden Anchor, Dhamara carries forward a vision of bringing warm hospitality to Odisha's port towns. With comfortable accommodation, dining and banquet facilities, it welcomes business and leisure travellers to this coastal region.",
+      image: "/images/dhamara-hotel-hero.jpg",
+      imageAlt: "Hotel Golden Anchor, Dhamara — exterior view of the property",
     },
     story: {
       eyebrow: "Our Story",
@@ -345,7 +356,7 @@ export const dhamaraContent: PropertyContent = {
           "Newspaper on Request",
           "Gym and Yoga",
         ],
-        image: "/images/room-luxury.jpg",
+        image: "/images/dhamara-room.jpg",
         imageAlt: "Deluxe room at Hotel Golden Anchor, Dhamara",
       },
     ],
@@ -437,8 +448,8 @@ export const dhamaraContent: PropertyContent = {
           cuisines: "Indian | Chinese | Continental",
           cta: "Reserve Your Table",
           ctaHref: "contact",
-          image: "/images/dining-bg.jpg",
-          imageAlt: "The Orchid at Hotel Golden Anchor, Dhamara",
+          image: "/images/dhamara-banquet-hall.jpg",
+          imageAlt: "The Orchid restaurant and dining hall at Hotel Golden Anchor, Dhamara",
         },
       ],
     },
@@ -449,20 +460,20 @@ export const dhamaraContent: PropertyContent = {
         "Explore The Orchid, its interiors, table settings and the dining experience at Hotel Golden Anchor, Dhamara.",
       images: [
         {
-          src: "/images/dining-bg.jpg",
-          alt: "Dining at The Orchid, Dhamara",
+          src: "/images/dhamara-banquet-hall.jpg",
+          alt: "Dining hall at The Orchid, Hotel Golden Anchor, Dhamara",
         },
         {
-          src: "/images/venue-hall.jpg",
-          alt: "Restaurant seating and interiors",
+          src: "/images/dhamara-dining-chicken-lollipops.jpg",
+          alt: "Chicken lollipops and appetisers at The Orchid",
         },
         {
-          src: "/images/hero-burgundy.jpg",
-          alt: "Hospitality at Golden Anchor Dhamara",
+          src: "/images/dhamara-dining-tandoori.jpg",
+          alt: "Tandoori specialties with fresh garnishes",
         },
         {
-          src: "/images/hero-pool.jpg",
-          alt: "Dining and gathering spaces",
+          src: "/images/dhamara-dining-grilled-fish.jpg",
+          alt: "Grilled fish and chef’s plating at Golden Anchor",
         },
       ],
     },
@@ -523,6 +534,8 @@ export const dhamaraContent: PropertyContent = {
             "Local folklore and religious heritage",
             "An opportunity to experience regional culture",
           ],
+          image: "/images/dhamara-dhamarai-temple.jpg",
+          imageAlt: "Maa Dhamarai Temple near Dhamara, Odisha",
         },
         {
           id: "akhandalamani",
@@ -537,6 +550,8 @@ export const dhamaraContent: PropertyContent = {
             "Religious and cultural significance",
             "A popular pilgrimage destination",
           ],
+          image: "/images/dhamara-akhandalamani-temple.jpg",
+          imageAlt: "Baba Akhandalamani Temple at Aradi, Bhadrak district",
         },
         {
           id: "chandbali",
@@ -551,6 +566,8 @@ export const dhamaraContent: PropertyContent = {
             "Local markets and boat activity",
             "A glimpse into regional river culture",
           ],
+          image: "/images/dhamara-port-coast.jpg",
+          imageAlt: "Coastal port and maritime activity near the Dhamara region",
         },
       ],
     },
@@ -569,6 +586,8 @@ export const dhamaraContent: PropertyContent = {
             "Saltwater crocodile habitat",
             "Birdlife and wetland biodiversity",
           ],
+          image: "/images/dhamara-bhitarkanika.jpg",
+          imageAlt: "Forest pathway at Bhitarkanika National Park, Odisha",
         },
         {
           id: "gahirmatha",
@@ -581,6 +600,8 @@ export const dhamaraContent: PropertyContent = {
             "Important nesting ecosystem",
             "Marine conservation significance",
           ],
+          image: "/images/dhamara-wildlife-sanctuary.webp",
+          imageAlt: "Wildlife sanctuary entrance in the forests of coastal Odisha",
         },
       ],
       disclaimer:
@@ -595,12 +616,16 @@ export const dhamaraContent: PropertyContent = {
           title: "Dhamra Port",
           description:
             "Dhamra Port is an important part of the region's contemporary identity and its connection with maritime trade. Its development has shaped the surrounding area, making it a significant landmark for understanding Dhamara's role in Odisha's coastal and industrial landscape. Port access is subject to operational and security restrictions. Visitors should not assume public entry is permitted.",
+          image: "/images/dhamara-port-coast.jpg",
+          imageAlt: "Dhamra Port and coastal maritime activity near Dhamara",
         },
         {
           id: "baitarani-river",
           title: "Baitarani River",
           description:
             "The Baitarani River is an important part of the region's natural and cultural landscape. Its banks, riverside settlements and connection with places such as Aradi and Chandbali offer visitors a different perspective on life in this part of Odisha.",
+          image: "/images/dhamara-akhandalamani-temple.jpg",
+          imageAlt: "Riverside landmarks along the Baitarani River, Bhadrak district",
         },
       ],
     },
@@ -617,23 +642,23 @@ export const dhamaraContent: PropertyContent = {
       ],
       images: [
         {
-          src: "/images/hero-burgundy.jpg",
-          alt: "Heritage and temples of the Dhamara region",
+          src: "/images/dhamara-dhamarai-temple.jpg",
+          alt: "Maa Dhamarai Temple near Dhamara, Odisha",
           category: "Temples & Heritage",
         },
         {
-          src: "/images/hero-pool.jpg",
-          alt: "Rivers and coastal landscapes",
+          src: "/images/dhamara-akhandalamani-temple.jpg",
+          alt: "Baba Akhandalamani Temple at Aradi, Bhadrak district",
           category: "Rivers & Coastal Landscapes",
         },
         {
-          src: "/images/hero.jpg",
-          alt: "Nature and wildlife of coastal Odisha",
+          src: "/images/dhamara-bhitarkanika.jpg",
+          alt: "Forest pathway at Bhitarkanika National Park, Odisha",
           category: "Nature & Wildlife",
         },
         {
-          src: "/images/dining-bg.jpg",
-          alt: "Maritime and local experiences",
+          src: "/images/dhamara-port-coast.jpg",
+          alt: "Coastal port and maritime landscapes of the region",
           category: "Maritime & Local Experiences",
         },
       ],
@@ -680,8 +705,8 @@ export const dhamaraContent: PropertyContent = {
           "Family Functions",
         ],
         cta: "Enquire Now",
-        image: "/images/venue-hall.jpg",
-        imageAlt: "Banquet halls at Hotel Golden Anchor, Dhamara",
+        image: "/images/dhamara-banquet-hall.jpg",
+        imageAlt: "Banquet hall dining setup at Hotel Golden Anchor, Dhamara",
       },
     ],
     gallery: {
@@ -691,20 +716,12 @@ export const dhamaraContent: PropertyContent = {
         "Take a look at the banquet halls and event arrangements at Hotel Golden Anchor, Dhamara. Browse the gallery to explore the spaces and find a setting for your occasion.",
       images: [
         {
-          src: "/images/venue-hall.jpg",
+          src: "/images/dhamara-banquet-hall.jpg",
           alt: "Banquet hall at Hotel Golden Anchor, Dhamara",
         },
         {
-          src: "/images/dining-bg.jpg",
-          alt: "Event dining arrangements",
-        },
-        {
-          src: "/images/hero-burgundy.jpg",
-          alt: "Celebration settings at Golden Anchor Dhamara",
-        },
-        {
-          src: "/images/hero-pool.jpg",
-          alt: "Gathering spaces at the hotel",
+          src: "/images/paradeep-outdoor-lawn.webp",
+          alt: "Outdoor lawn for events at Hotel Golden Anchor",
         },
       ],
     },

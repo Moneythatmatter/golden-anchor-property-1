@@ -84,7 +84,7 @@ export function ContactPage() {
             </Link>
           </aside>
 
-          <div className="card-soft lg:col-span-3 lg:p-10">
+          <div className="card-soft p-6 sm:p-8 lg:col-span-3 lg:p-10">
             <h2 className="font-serif text-2xl text-ink">Send a message</h2>
             <p className="mt-2 text-sm text-ink-muted">
               Fill in the form and your email app will open with your message ready to

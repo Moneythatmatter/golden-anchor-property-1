@@ -17,7 +17,7 @@ export function ScrollToTop() {
     <button
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed right-4 bottom-4 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 bg-olive-dark text-gold-light shadow-lg transition hover:bg-olive sm:right-6 sm:bottom-6"
+      className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 bg-olive-dark text-gold-light shadow-lg transition hover:bg-olive sm:right-6 sm:bottom-6"
       aria-label="Back to top"
     >
       <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

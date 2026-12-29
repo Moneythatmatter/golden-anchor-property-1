@@ -11,12 +11,12 @@ export function FeatureCards() {
 
   return (
     <section data-scroll-section className="bg-cream pattern-grid py-10 sm:py-14">
-      <div className={`mx-auto grid max-w-6xl gap-6 px-4 ${cols} sm:px-6`}>
+      <div className={`mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 ${cols} sm:px-6`}>
         {features.map((item) => (
           <article
             key={item.title}
             data-scroll-item
-            className="card-soft p-8 text-center transition hover:shadow-[0_16px_56px_rgb(34_30_26/0.1)]"
+            className="card-soft p-6 text-center transition hover:shadow-[0_16px_56px_rgb(34_30_26/0.1)] sm:p-8"
           >
             <div className="mx-auto mb-6 text-gold">
               <FeatureIcon type={item.icon} />

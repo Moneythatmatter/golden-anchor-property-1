@@ -10,6 +10,12 @@ export const paradeepContent: PropertyContent = {
     phone: "+91 6722 222 401",
     email: "info@goldenanchor.com",
     address: "Officers Club Road, Madhuban, Paradeep, Jagatsinghpur, Odisha",
+    logo: {
+      src: "/images/logos/paradeep-main-logo.png",
+      alt: "Golden Anchor Hotles, Paradeep",
+      width: 1024,
+      height: 458,
+    },
   },
   navLinks: [
     { href: `${base}/about`, label: "About" },
@@ -32,8 +38,7 @@ export const paradeepContent: PropertyContent = {
     ],
     primaryCta: "Explore Rooms",
     secondaryCta: "Plan Your Stay",
-    image: "/images/paradeep-hotel-hero.jpg",
-    imageAlt: "Hotel Golden Anchor, Paradeep — exterior view of the property",
+    video: "/videos/paradeep.mp4",
   },
   features: [
     {
@@ -274,6 +279,8 @@ export const paradeepContent: PropertyContent = {
       title: "A Stay Shaped by the Spirit of Paradeep",
       subtitle:
         "A welcoming address in Odisha's maritime town, Hotel Golden Anchor brings together comfortable accommodation, thoughtful dining and warm hospitality for business and leisure travellers.",
+      image: "/images/paradeep-hotel-hero.jpg",
+      imageAlt: "Hotel Golden Anchor, Paradeep — exterior view of the property",
     },
     story: {
       eyebrow: "Our Story",
@@ -547,8 +554,8 @@ export const paradeepContent: PropertyContent = {
             "Horizon is another dining destination within Hotel Golden Anchor, offering guests an additional choice during their stay. Enjoy a meal with family, colleagues or fellow travellers in a comfortable setting.",
           cta: "Reserve Your Table",
           ctaHref: "contact",
-          image: "/images/venue-hall.jpg",
-          imageAlt: "Horizon restaurant at Hotel Golden Anchor, Paradeep",
+          image: "/images/paradeep-horizon-restaurant.jpg",
+          imageAlt: "Horizon restaurant dining room at Hotel Golden Anchor, Paradeep",
         },
       ],
     },
@@ -558,8 +565,8 @@ export const paradeepContent: PropertyContent = {
       description:
         "For those looking to unwind after a day in Paradeep, Dealmaker offers an in-house bar experience at Hotel Golden Anchor. A place to sit back, catch up and enjoy a relaxed evening.",
       cta: "Discover Dealmaker",
-      image: "/images/hero-burgundy.jpg",
-      imageAlt: "Dealmaker bar at Hotel Golden Anchor, Paradeep",
+      image: "/images/dealmaker-bar-glass.jpg",
+      imageAlt: "An evening drink at Dealmaker bar, Hotel Golden Anchor, Paradeep",
     },
     gallery: {
       eyebrow: "A Visual Taste",
@@ -572,7 +579,7 @@ export const paradeepContent: PropertyContent = {
           alt: "Banquet and dining hall at Hotel Golden Anchor, Paradeep",
         },
         {
-          src: "/images/venue-hall.jpg",
+          src: "/images/paradeep-horizon-restaurant.jpg",
           alt: "Horizon restaurant interior and seating",
         },
         {
@@ -632,7 +639,7 @@ export const paradeepContent: PropertyContent = {
         ],
         highlights: ["In-House Catering Available"],
         cta: "Enquire Now",
-        image: "/images/venue-hall.jpg",
+        image: "/images/paradeep-dining-banquet.jpg",
         imageAlt: "Banquet hall at Hotel Golden Anchor, Paradeep",
       },
       {
@@ -651,7 +658,7 @@ export const paradeepContent: PropertyContent = {
           "Special Occasions",
         ],
         cta: "Enquire Now",
-        image: "/images/hero-pool.jpg",
+        image: "/images/paradeep-outdoor-lawn.webp",
         imageAlt: "Outdoor lawn for events at Hotel Golden Anchor, Paradeep",
       },
     ],
@@ -659,23 +666,15 @@ export const paradeepContent: PropertyContent = {
       eyebrow: "A Closer Look",
       title: "Explore Our Event Spaces",
       intro:
-        "Take a look at the banquet hall, outdoor lawn and event arrangements at Hotel Golden Anchor. Browse the gallery to find a setting that suits your occasion.",
+        "Take a look at the banquet hall and outdoor lawn at Hotel Golden Anchor — settings for celebrations and gatherings in Paradeep.",
       images: [
         {
-          src: "/images/venue-hall.jpg",
-          alt: "Banquet and indoor event space",
+          src: "/images/paradeep-dining-banquet.jpg",
+          alt: "Banquet hall at Hotel Golden Anchor, Paradeep",
         },
         {
-          src: "/images/hero-pool.jpg",
-          alt: "Outdoor lawn event setting",
-        },
-        {
-          src: "/images/dining-bg.jpg",
-          alt: "Event dining and catering arrangements",
-        },
-        {
-          src: "/images/hero-burgundy.jpg",
-          alt: "Celebration ambience at Golden Anchor",
+          src: "/images/paradeep-outdoor-lawn.webp",
+          alt: "Outdoor lawn at Hotel Golden Anchor, Paradeep",
         },
       ],
     },

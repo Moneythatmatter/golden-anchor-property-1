@@ -60,7 +60,7 @@ export function PropertiesMenu({ currentSlug, variant = "header" }: PropertiesMe
     <div className="group relative">
       <button
         type="button"
-        className="nav-link nav-link--dark nav-link--dropdown cursor-pointer appearance-none border-0 bg-transparent"
+        className="nav-link nav-link--light nav-link--dropdown cursor-pointer appearance-none border-0 bg-transparent"
         aria-haspopup="menu"
         aria-label="Properties menu"
       >

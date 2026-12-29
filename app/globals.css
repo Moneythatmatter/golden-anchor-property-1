@@ -38,6 +38,16 @@ body {
   color: var(--ink);
   font-family: var(--font-jakarta), system-ui, sans-serif;
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+main,
+[data-motion-main] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
 }
 
 .sr-only {
@@ -68,8 +78,15 @@ body {
   @apply border border-white/15 bg-olive-dark/75 text-cream backdrop-blur-md;
 }
 
+.text-shadow-hero {
+  text-shadow:
+    0 1px 2px rgb(26 5 12 / 0.55),
+    0 6px 24px rgb(26 5 12 / 0.45);
+}
+
 .hero-stats-bar {
-  @apply flex w-full max-w-xl items-stretch overflow-hidden rounded-full border border-gold/35 bg-olive-dark/55 shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_12px_36px_rgb(0_0_0/0.32)] backdrop-blur-xl;
+  @apply mx-auto flex w-full max-w-xl items-stretch overflow-hidden rounded-full border border-gold/35 bg-olive-dark/55 shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_12px_36px_rgb(0_0_0/0.32)] backdrop-blur-xl;
+  max-width: min(36rem, 100%);
 }
 
 .hero-quick-nav {
@@ -281,6 +298,11 @@ body {
   @apply py-3 sm:py-3;
 }
 
+.property-about-table-wrap {
+  @apply -mx-0 max-w-full overflow-x-auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .property-fact-icon {
   @apply flex h-11 w-11 items-center justify-center rounded-2xl border border-gold/25 bg-cream/80;
 }
@@ -299,12 +321,13 @@ body {
 
 .legacy-band-quote {
   font-family: var(--font-playfair), Georgia, serif;
-  font-size: 1.35rem;
+  font-size: clamp(1.05rem, 4.2vw, 1.35rem);
   font-style: italic;
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: 0.01em;
   color: var(--cream);
+  text-wrap: balance;
 }
 
 @media (min-width: 640px) {
@@ -364,7 +387,23 @@ body {
 }
 
 .hero-stat-cell {
-  @apply relative flex min-w-0 flex-1 flex-col items-center justify-center px-2 py-3.5 sm:px-4 sm:py-4;
+  @apply relative flex min-w-0 flex-1 flex-col items-center justify-center px-1.5 py-3.5 sm:px-4 sm:py-4;
+}
+
+.hero-stat-cell p:last-child {
+  max-width: 100%;
+  text-wrap: balance;
+}
+
+@media (max-width: 380px) {
+  .hero-stat-cell p:last-child {
+    font-size: 0.48rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-stat-cell .font-stat {
+    font-size: 1.35rem;
+  }
 }
 
 .hero-stat-cell:not(:last-child)::after {
@@ -387,7 +426,7 @@ body {
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-olive-dark px-7 py-3.5 text-sm font-semibold tracking-wide text-cream uppercase shadow-lg transition hover:bg-olive hover:shadow-[0_8px_32px_var(--glow)];
+  @apply inline-flex max-w-full items-center justify-center gap-2 rounded-full bg-olive-dark px-5 py-3 text-center text-sm font-semibold tracking-wide text-cream uppercase shadow-lg transition hover:bg-olive hover:shadow-[0_8px_32px_var(--glow)] sm:px-7 sm:py-3.5;
 }
 
 .btn-glass {
@@ -395,19 +434,19 @@ body {
 }
 
 .btn-gold {
-  @apply inline-flex items-center justify-center rounded-full bg-olive-dark px-7 py-3.5 text-sm font-semibold tracking-wide text-cream uppercase shadow-[0_4px_24px_var(--glow)] transition hover:bg-olive;
+  @apply inline-flex max-w-full items-center justify-center rounded-full bg-olive-dark px-5 py-3 text-center text-sm font-semibold tracking-wide text-cream uppercase shadow-[0_4px_24px_var(--glow)] transition hover:bg-olive sm:px-7 sm:py-3.5;
 }
 
 .btn-outline-cream {
-  @apply inline-flex items-center justify-center rounded-full border border-cream/50 px-7 py-3.5 text-sm font-medium text-cream transition hover:bg-cream/15;
+  @apply inline-flex max-w-full items-center justify-center rounded-full border border-cream/50 px-5 py-3 text-center text-sm font-medium text-cream transition hover:bg-cream/15 sm:px-7 sm:py-3.5;
 }
 
 .btn-outline-olive {
-  @apply inline-flex items-center justify-center rounded-full border border-olive-dark/35 px-7 py-3.5 text-sm font-medium text-olive-dark transition hover:bg-olive-dark hover:text-cream;
+  @apply inline-flex max-w-full items-center justify-center rounded-full border border-olive-dark/35 px-5 py-3 text-center text-sm font-medium text-olive-dark transition hover:bg-olive-dark hover:text-cream sm:px-7 sm:py-3.5;
 }
 
 .pill-badge {
-  @apply inline-block rounded-full border border-cream/35 bg-olive-dark/40 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-cream/95 uppercase backdrop-blur-sm;
+  @apply inline-block max-w-[calc(100%-1rem)] rounded-full border border-cream/35 bg-olive-dark/40 px-3 py-1.5 text-[0.65rem] font-semibold tracking-[0.16em] text-cream/95 uppercase backdrop-blur-sm sm:max-w-none sm:px-4 sm:text-xs sm:tracking-[0.2em];
 }
 
 .pattern-grid {
@@ -482,6 +521,18 @@ body {
   transform: scaleX(1);
 }
 
+.nav-link--active.nav-link--dark {
+  color: var(--olive-dark);
+}
+
+.nav-link--active.nav-link--light {
+  color: var(--cream);
+}
+
+.nav-link--active::after {
+  transform: scaleX(1);
+}
+
 .nav-link--dark {
   @apply text-ink-muted;
 }
@@ -518,15 +569,15 @@ body {
 }
 
 .site-header {
-  @apply border-b border-ink/8 bg-cream/95 shadow-[0_4px_24px_rgb(77_6_28/0.08)] backdrop-blur-md;
+  @apply border-b border-cream/12 bg-olive-dark text-cream shadow-[0_4px_28px_rgb(0_0_0/0.22)] backdrop-blur-md;
 }
 
 .site-header-cta {
-  @apply inline-flex items-center gap-2 rounded-full bg-olive-dark px-5 py-2.5 text-xs font-semibold tracking-[0.12em] text-cream uppercase transition-all duration-300 hover:-translate-y-0.5 hover:bg-olive hover:shadow-[0_8px_28px_var(--glow)];
+  @apply inline-flex items-center gap-2 rounded-full border border-cream/45 bg-cream px-5 py-2.5 text-xs font-semibold tracking-[0.12em] text-olive-dark uppercase transition-all duration-300 hover:-translate-y-0.5 hover:bg-surface hover:shadow-[0_8px_28px_rgb(0_0_0/0.2)];
 }
 
 .site-header-menu-btn {
-  @apply flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-ink/15 text-ink transition hover:border-olive-dark/30 hover:bg-surface [&::-webkit-details-marker]:hidden;
+  @apply flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-cream/30 text-cream transition hover:border-cream/50 hover:bg-cream/10 [&::-webkit-details-marker]:hidden;
 }
 
 .experience-card {
@@ -547,10 +598,11 @@ body {
 
 .experience-card__title {
   font-family: var(--font-playfair), Georgia, serif;
-  font-size: 1.65rem;
+  font-size: clamp(1.25rem, 4.5vw, 1.65rem);
   font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 @media (min-width: 640px) {

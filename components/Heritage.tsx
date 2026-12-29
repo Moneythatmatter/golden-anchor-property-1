@@ -43,7 +43,7 @@ export function Heritage() {
         </p>
       </div>
 
-      <div className="mx-auto mt-14 grid max-w-6xl gap-5 px-4 sm:grid-cols-2 sm:gap-6 sm:px-6 lg:grid-cols-4">
+      <div className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-5 px-4 sm:grid-cols-2 sm:gap-6 sm:px-6 lg:grid-cols-4">
         {heritage.items.map((item) => {
           const Icon = iconByTitle[item.title] ?? MapPin;
 

@@ -31,6 +31,13 @@ export type PropertyContent = {
     phone: string;
     email: string;
     address: string;
+    /** Property navbar logo; falls back to shared group logo when omitted. */
+    logo?: {
+      src: string;
+      alt: string;
+      width: number;
+      height: number;
+    };
   };
   navLinks: readonly { href: string; label: string }[];
   hero: {
@@ -43,6 +50,8 @@ export type PropertyContent = {
     secondaryCta: string;
     image?: string;
     imageAlt?: string;
+    /** Background loop (e.g. property home hero). When set, image overlays are omitted. */
+    video?: string;
   };
   features: readonly {
     title: string;
@@ -140,6 +149,8 @@ export type PropertyAboutPageContent = {
     eyebrow: string;
     title: string;
     subtitle: string;
+    image?: string;
+    imageAlt?: string;
   };
   story: {
     eyebrow: string;
@@ -345,12 +356,16 @@ export type PropertyDiscoverExcursion = {
   title: string;
   description: string;
   highlights: readonly string[];
+  image?: string;
+  imageAlt?: string;
 };
 
 export type PropertyDiscoverExperience = {
   id: string;
   title: string;
   description: string;
+  image?: string;
+  imageAlt?: string;
 };
 
 export type PropertyDiscoverPageContent = {

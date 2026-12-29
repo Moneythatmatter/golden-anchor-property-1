@@ -174,12 +174,12 @@ export function AboutPage() {
             Different landscapes. New horizons.
             <span className="mt-2 block text-gold-dark">The same steady anchor.</span>
           </blockquote>
-          <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-            <Link href="/#properties" className="btn-primary text-xs sm:text-sm">
+          <div className="mt-12 flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:mx-auto sm:flex-row sm:items-center sm:gap-4">
+            <Link href="/#properties" className="btn-primary w-full text-xs sm:w-auto sm:text-sm">
               Our current properties
               <span aria-hidden>→</span>
             </Link>
-            <Link href="/contact" className="btn-outline-olive text-xs sm:text-sm">
+            <Link href="/contact" className="btn-outline-olive w-full text-xs sm:w-auto sm:text-sm">
               Get in touch
             </Link>
           </div>

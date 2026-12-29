@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { groupSite } from "@/lib/group-content";
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
   description:
     "Hotel Golden Anchor — Paradeep and Dhamara. Maritime heritage hospitality, rooms, dining, and events shaped by the sea.",
   icons: {
-    icon: "/images/hotel-golden-anchor-logo.png",
-    apple: "/images/hotel-golden-anchor-logo.png",
+    icon: "/images/logos/hotel-golden-anchor-logo.png",
+    apple: "/images/logos/hotel-golden-anchor-logo.png",
   },
 };
 

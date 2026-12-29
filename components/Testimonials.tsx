@@ -27,8 +27,8 @@ export function Testimonials() {
           light
         />
 
-        <figure data-scroll-item className="card-soft mt-12 rounded-3xl p-10 text-center">
-          <blockquote className="font-serif text-xl leading-relaxed text-ink italic sm:text-2xl">
+        <figure data-scroll-item className="card-soft mt-12 rounded-3xl p-8 text-center sm:p-10">
+          <blockquote className="font-serif text-lg leading-relaxed text-ink italic sm:text-xl md:text-2xl">
             &ldquo;{t.quote}&rdquo;
           </blockquote>
           <figcaption className="mt-8">

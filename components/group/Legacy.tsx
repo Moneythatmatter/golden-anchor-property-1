@@ -33,8 +33,8 @@ export function Legacy() {
             className="relative aspect-[16/9] overflow-hidden rounded-3xl shadow-[0_20px_56px_rgb(77_6_28/0.1)] ring-1 ring-ink/8"
           >
             <Image
-              src="/images/hero-burgundy.jpg"
-              alt="Maritime heritage at Hotel Golden Anchor"
+              src="/images/group-heritage-atrium.jpg"
+              alt="Hotel Golden Anchor lobby and heritage hospitality"
               fill
               className="object-cover"
               sizes="(max-width: 896px) 100vw, 896px"
@@ -45,7 +45,7 @@ export function Legacy() {
             />
           </div>
 
-          <ul className="mt-8 grid gap-4 sm:grid-cols-3 sm:gap-5" data-scroll-stagger>
+          <ul className="mt-12 grid gap-4 sm:grid-cols-3 sm:gap-5" data-scroll-stagger>
             {milestones.map((m) => (
               <li
                 key={m.year}

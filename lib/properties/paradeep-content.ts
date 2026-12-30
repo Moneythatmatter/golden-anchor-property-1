@@ -11,10 +11,10 @@ export const paradeepContent: PropertyContent = {
     email: "info@goldenanchor.com",
     address: "Officers Club Road, Madhuban, Paradeep, Jagatsinghpur, Odisha",
     logo: {
-      src: "/images/logos/paradeep-main-logo.png",
+      src: "/images/logos/paradeep-logo.png",
       alt: "Golden Anchor Hotles, Paradeep",
-      width: 1024,
-      height: 458,
+      width: 1859,
+      height: 846,
     },
   },
   navLinks: [

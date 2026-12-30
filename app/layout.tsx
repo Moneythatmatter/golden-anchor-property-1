@@ -29,8 +29,8 @@ export const metadata: Metadata = {
   description:
     "Hotel Golden Anchor — Paradeep and Dhamara. Maritime heritage hospitality, rooms, dining, and events shaped by the sea.",
   icons: {
-    icon: "/images/logos/hotel-golden-anchor-logo.png",
-    apple: "/images/logos/hotel-golden-anchor-logo.png",
+    icon: "/images/logos/group.png",
+    apple: "/images/logos/group.png",
   },
 };
 

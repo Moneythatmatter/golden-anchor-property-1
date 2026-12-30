@@ -37,6 +37,8 @@ export type PropertyContent = {
       alt: string;
       width: number;
       height: number;
+      /** Visual scale for navbar (e.g. artwork has extra PNG padding). Default 1. */
+      headerScale?: number;
     };
   };
   navLinks: readonly { href: string; label: string }[];

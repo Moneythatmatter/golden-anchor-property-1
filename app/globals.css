@@ -666,6 +666,45 @@ main,
   transform: rotate(180deg);
 }
 
+/* Same slot + base height for group + property navbar logos */
+.logo-header-slot {
+  display: inline-flex;
+  align-items: center;
+  height: 3.65rem;
+  overflow: visible;
+}
+
+@media (min-width: 640px) {
+  .logo-header-slot {
+    height: 3.8rem;
+  }
+}
+
+.logo-header {
+  display: block;
+  height: 3.65rem;
+  width: auto;
+  max-width: min(72vw, 320px);
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (min-width: 640px) {
+  .logo-header {
+    height: 3.8rem;
+    max-width: min(76vw, 340px);
+  }
+}
+
+.logo-footer {
+  display: block;
+  height: 3.25rem;
+  width: auto;
+  max-width: min(100vw - 10rem, 300px);
+  object-fit: contain;
+  object-position: left center;
+}
+
 .site-header {
   @apply border-b border-cream/12 bg-olive-dark text-cream shadow-[0_4px_28px_rgb(0_0_0/0.22)] backdrop-blur-md;
 }

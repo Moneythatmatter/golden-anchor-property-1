@@ -11,10 +11,11 @@ export const dhamaraContent: PropertyContent = {
     email: "dhamara@hotelgoldenanchor.com",
     address: "Mauja Narasingha Prasad, Dhamara, Bhadrak, Odisha",
     logo: {
-      src: "/images/logos/dhamara-main-logo.png",
+      src: "/images/logos/dhamara-logo.png",
       alt: "Hotel Golden Anchor, Dhamara",
-      width: 1875,
-      height: 839,
+      width: 1536,
+      height: 1024,
+      headerScale: 1.42,
     },
   },
   navLinks: [

@@ -11,11 +11,16 @@ type PropertiesMenuProps = {
 };
 
 export function PropertiesMenu({ currentSlug, variant = "header" }: PropertiesMenuProps) {
+  const currentProperty = currentSlug
+    ? propertyList.find((p) => p.slug === currentSlug)
+    : undefined;
+  const menuLabel = currentProperty?.shortName ?? "Properties";
+
   if (variant === "mobile") {
     return (
       <div className="space-y-1">
         <p className="px-3 pb-1 text-[0.65rem] font-semibold tracking-[0.2em] text-ink-muted uppercase">
-          Properties
+          {menuLabel}
         </p>
         <ul className="space-y-1">
           {propertyList.map((p) => (
@@ -62,9 +67,13 @@ export function PropertiesMenu({ currentSlug, variant = "header" }: PropertiesMe
         type="button"
         className="nav-link nav-link--light nav-link--dropdown cursor-pointer appearance-none border-0 bg-transparent"
         aria-haspopup="menu"
-        aria-label="Properties menu"
+        aria-label={
+          currentProperty
+            ? `${currentProperty.name} — switch property`
+            : "Properties menu"
+        }
       >
-        Properties
+        {menuLabel}
         <ChevronDown className="nav-link-chevron h-2.5 w-2.5" />
       </button>
       <div
